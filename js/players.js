@@ -103,6 +103,12 @@ const Players = (() => {
         changed();
     }
 
+    // nextId tidak diulang dari 1, supaya skor lama tidak menempel ke pemain baru
+    function clear() {
+        data.list = [];
+        changed();
+    }
+
     // --- Editor ---
     const editors = [...document.querySelectorAll('[data-players-editor]')].map(root => {
         const rows = document.createElement('div');
@@ -123,8 +129,17 @@ const Players = (() => {
             input.focus(); // siap mengetik pemain berikutnya
         });
 
-        root.append(rows, form);
-        return { rows, form };
+        const btnClear = document.createElement('button');
+        btnClear.type = 'button';
+        btnClear.className = 'btn-secondary btn-clear-players';
+        btnClear.textContent = 'Hapus Semua Nama';
+        confirmTap(btnClear, 'Hapus semua nama & skor?', () => {
+            clear();
+            input.focus(); // siap mengetik daftar baru
+        });
+
+        root.append(rows, form, btnClear);
+        return { rows, form, btnClear };
     });
 
     function createNameInput(label) {
@@ -157,9 +172,10 @@ const Players = (() => {
     }
 
     function renderEditors() {
-        editors.forEach(({ rows, form }) => {
+        editors.forEach(({ rows, form, btnClear }) => {
             rows.replaceChildren(...data.list.map(createRow));
             form.hidden = data.list.length >= MAX_PLAYERS;
+            btnClear.hidden = data.list.length < 2; // satu pemain cukup lewat Hapus di barisnya
         });
     }
 
