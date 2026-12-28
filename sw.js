@@ -1,4 +1,4 @@
-const CACHE_NAME = 'unopop-cache-v6';
+const CACHE_NAME = 'unopop-cache-v7';
 const urlsToCache = [
   './',
   './index.html',
@@ -18,7 +18,8 @@ const urlsToCache = [
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(urlsToCache))
+      // 'reload' melewati cache HTTP browser agar versi baru tidak menyimpan file lama
+      .then(cache => cache.addAll(urlsToCache.map(url => new Request(url, { cache: 'reload' }))))
   );
   self.skipWaiting();
 });
