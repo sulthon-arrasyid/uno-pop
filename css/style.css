@@ -147,7 +147,9 @@ header h1 .title-mark::before {
     transform: rotate(-2.5deg) skewX(-4deg);
 }
 
-/* Di layar alat, judul berbagi baris dengan tombol kembali dan ikon pengaturan */
+/* Di layar alat, judul berada di tengah, diapit tombol kembali dan satu ikon yang sama lebar */
+.app-header .btn-back + h1 { text-align: center; }
+
 header .btn-back + h1 .title-mark {
     font-size: clamp(19px, calc((100vw - 160px) / 8.4), 34px);
 }
@@ -1181,6 +1183,7 @@ button.is-asking { background: var(--danger); color: #fff; }
 }
 
 @media (max-width: 350px) {
+    header .btn-back + h1 .title-mark { font-size: 18px; }   /* judul terpanjang tetap tepat di tengah */
     .menu-item { gap: 10px; padding: 14px 12px; }
     .menu-icon { width: 52px; height: 52px; }
     .menu-name { font-size: 20px; }
