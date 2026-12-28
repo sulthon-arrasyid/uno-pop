@@ -1,5 +1,5 @@
 /* =========================================================
-   UNO Pop — Soft Neo-Brutalist Theme
+   Teman Main — Soft Neo-Brutalist Theme
    Urutan: TOKENS -> BASE/TIPOGRAFI -> KOMPONEN -> ANIMASI -> REDUCED-MOTION
    ========================================================= */
 
@@ -556,6 +556,13 @@ button:focus-visible,
 .history-item.gold { background-color: var(--special); color: #1A1A1A; }
 
 /* Menu Pembuka */
+.menu-intro {
+    margin: -6px 0 14px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink-soft);
+}
+
 .menu-list {
     display: flex;
     flex-direction: column;

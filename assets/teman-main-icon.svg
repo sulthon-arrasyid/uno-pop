@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#FFD400"/>
+  <g stroke="#1A1A1A" stroke-width="16" stroke-linejoin="round">
+    <!-- Kartu -->
+    <g transform="rotate(-12 208 222)">
+      <rect x="120" y="96" width="176" height="252" rx="28" fill="#FFFDF7"/>
+      <path d="M208 232C176 208 158 190 158 168C158 150 171 138 186 138C196 138 204 143 208 152C212 143 220 138 230 138C245 138 258 150 258 168C258 190 240 208 208 232Z" fill="#E23B3B" stroke-width="12"/>
+    </g>
+    <!-- Dadu -->
+    <rect x="224" y="226" width="184" height="184" rx="40" fill="#F4ECD8" transform="rotate(10 316 318)"/>
+  </g>
+  <g fill="#1A1A1A" transform="rotate(10 316 318)">
+    <circle cx="272" cy="274" r="19"/>
+    <circle cx="360" cy="274" r="19"/>
+    <circle cx="316" cy="318" r="19"/>
+    <circle cx="272" cy="362" r="19"/>
+    <circle cx="360" cy="362" r="19"/>
+  </g>
+</svg>
