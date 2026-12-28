@@ -99,7 +99,8 @@ body {
     flex-direction: column;
 }
 
-.view[hidden] { display: none; }
+.view[hidden],
+.view [hidden] { display: none; }
 
 .app-header {
     display: flex;
@@ -451,7 +452,8 @@ button:disabled {
 }
 
 button:focus-visible,
-.stepper input:focus-visible {
+.stepper input:focus-visible,
+.text-input:focus-visible {
     outline: 3px solid var(--focus);
     outline-offset: 3px;
 }
@@ -504,10 +506,11 @@ button:focus-visible,
 .icon-close { stroke-width: 2.6; }
 .icon-gear path { fill: var(--brand); }
 .icon-gear circle { fill: var(--surface); }
+.icon-players circle { fill: var(--brand); }
 .icon-close { display: none; }
 
 .btn-icon.is-active { background: var(--brand); }
-.btn-icon.is-active .icon-gear { display: none; }
+.btn-icon.is-active svg:not(.icon-close) { display: none; }
 .btn-icon.is-active .icon-close { display: block; }
 
 /* Riwayat */
@@ -606,8 +609,8 @@ button:focus-visible,
     stroke-linejoin: round;
 }
 
-/* Lempar Dadu */
-.dice-counts {
+/* Pilihan berjajar: satu aktif */
+.segmented {
     display: flex;
     margin-top: 6px;
     background: var(--surface);
@@ -617,7 +620,7 @@ button:focus-visible,
     overflow: hidden;
 }
 
-.dice-counts button {
+.segmented button {
     min-height: 48px;
     padding: 0;
     border: 0;
@@ -629,10 +632,10 @@ button:focus-visible,
     font-weight: 600;
 }
 
-.dice-counts button + button { border-left: 1px solid var(--line); }
-.dice-counts button[aria-pressed="true"] { background: var(--brand); }
-.dice-counts button:active { transform: none; box-shadow: none; }
-.dice-counts button:focus-visible { outline-offset: -4px; }
+.segmented button + button { border-left: 1px solid var(--line); }
+.segmented button[aria-pressed="true"] { background: var(--brand); }
+.segmented button:active { transform: none; box-shadow: none; }
+.segmented button:focus-visible { outline-offset: -4px; }
 
 /* Tinggi tetap: tombol Lempar tidak bergeser saat jumlah dadu berubah */
 .dice-stage {
@@ -691,6 +694,140 @@ button:focus-visible,
     font-weight: 700;
     line-height: 1.15;
     text-align: center;
+}
+
+/* Isian teks (nama pemain, poin) */
+.text-input {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    padding: 0 12px;
+    background: var(--bg);
+    color: var(--ink);
+    border: var(--outline) solid var(--ink);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+.text-input::placeholder { color: var(--ink-soft); font-weight: 400; }
+
+/* Editor pemain (js/players.js) */
+.players-panel.is-open { max-height: 1100px; }
+
+.player-row,
+.player-add {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.player-add { margin-bottom: 16px; }
+
+.player-row button,
+.player-add button {
+    flex: 0 0 92px;
+    min-height: 48px;
+    padding: 0 6px;
+    font-size: 16px;
+    border-radius: var(--radius-sm);
+    box-shadow: 2px 2px 0 var(--ink);
+}
+
+/* Menunggu ketukan kedua sebelum menghapus */
+button.is-asking { background: var(--danger); color: #fff; }
+
+/* Catat Skor */
+.panel-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-bottom: 4px;
+}
+
+.score-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 60px;
+    padding: 6px 10px;
+    margin: 0 -10px;
+}
+
+.score-row + .score-row { border-top: 1px solid var(--line); }
+.score-row.is-leading { background: var(--brand); border-radius: var(--radius-sm); }
+
+.score-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.score-badge { font-size: 14px; font-weight: 700; }
+
+.score-total {
+    font-family: 'Fredoka', 'Segoe UI', system-ui, sans-serif;
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.score-input {
+    flex: 0 0 92px;
+    text-align: right;
+    font-family: 'Fredoka', 'Segoe UI', system-ui, sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+#btn-score-add { flex: 2; }
+#score-idle-actions button,
+#score-entry-actions button { padding: 10px 6px; }
+
+.table-scroll { overflow-x: auto; }
+
+#score-table { border-collapse: collapse; min-width: 100%; }
+
+#score-table th,
+#score-table td {
+    padding: 6px 8px;
+    text-align: right;
+    font-size: 16px;
+}
+
+#score-table th {
+    max-width: 96px;
+    font-size: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#score-table tr + tr { border-top: 1px solid var(--line); }
+
+/* Nomor ronde tetap terlihat saat tabel digeser */
+#score-table th:first-child,
+#score-table td:first-child {
+    position: sticky;
+    left: 0;
+    padding-left: 0;
+    text-align: left;
+    background: var(--surface);
+}
+
+.round-edit {
+    width: 48px;
+    min-height: 44px;
+    padding: 0;
+    font-size: 16px;
+    border-radius: var(--radius-sm);
+    box-shadow: none;
 }
 
 /* Hanya untuk pembaca layar */

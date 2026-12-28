@@ -21,6 +21,8 @@
     <!-- Script di-load dengan 'defer' agar DOM selesai dirender lebih dulu -->
     <script src="js/app.js" defer></script>
     <script src="js/dice.js" defer></script>
+    <script src="js/players.js" defer></script>
+    <script src="js/score.js" defer></script>
     <script src="js/nav.js" defer></script>
 </head>
 <body>
@@ -56,6 +58,18 @@
                 <span class="menu-text">
                     <span class="menu-name">Lempar Dadu</span>
                     <span class="menu-desc">1 sampai 6 dadu dan totalnya</span>
+                </span>
+                <svg class="menu-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7l-7 7"/></svg>
+            </button>
+            <button type="button" class="menu-item" data-open="skor">
+                <svg class="menu-icon" viewBox="0 0 64 64" aria-hidden="true">
+                    <rect class="fill-safe" x="8" y="30" width="16" height="24" rx="3"/>
+                    <rect class="fill-brand" x="24" y="12" width="16" height="42" rx="3"/>
+                    <rect class="fill-danger" x="40" y="37" width="16" height="17" rx="3"/>
+                </svg>
+                <span class="menu-text">
+                    <span class="menu-name">Catat Skor</span>
+                    <span class="menu-desc">Poin tiap ronde dan totalnya</span>
                 </span>
                 <svg class="menu-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7l-7 7"/></svg>
             </button>
@@ -197,7 +211,7 @@
 
         <div class="dice-setup">
             <span class="stat-label" id="dice-count-label">Jumlah dadu</span>
-            <div class="dice-counts" id="dice-counts" role="group" aria-labelledby="dice-count-label">
+            <div class="segmented" id="dice-counts" role="group" aria-labelledby="dice-count-label">
                 <button type="button" data-count="1" aria-label="1 dadu">1</button>
                 <button type="button" data-count="2" aria-label="2 dadu">2</button>
                 <button type="button" data-count="3" aria-label="3 dadu">3</button>
@@ -219,6 +233,58 @@
         <div class="actions">
             <button type="button" id="btn-roll" class="btn-primary">Lempar Dadu</button>
         </div>
+    </section>
+
+    <!-- Catat Skor -->
+    <section class="view" data-view="skor" hidden>
+        <header class="app-header">
+            <button type="button" class="btn-icon btn-back" aria-label="Kembali ke menu">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 12H5M11 5.5L4.5 12L11 18.5"/>
+                </svg>
+            </button>
+            <h1 tabindex="-1"><span class="title-mark">Catat Skor</span></h1>
+            <button type="button" id="btn-score-players" class="btn-icon" aria-controls="score-panel">
+                <svg class="icon-players" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="9" cy="8" r="4"/>
+                    <path d="M2 20.5c0-4 3-6.5 7-6.5s7 2.5 7 6.5zM16 4.4a4 4 0 0 1 0 7.2M19 14.8c1.9 1 3 3 3 5.7"/>
+                </svg>
+                <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+        </header>
+
+        <section class="deck-builder players-panel" id="score-panel">
+            <h2>Pemain</h2>
+            <p class="deck-hint">Menghapus pemain juga menghapus skornya.</p>
+            <div data-players-editor></div>
+            <span class="stat-label" id="score-win-label">Pemenang</span>
+            <div class="segmented" id="score-win-rule" role="group" aria-labelledby="score-win-label">
+                <button type="button" data-win="high">Skor tertinggi</button>
+                <button type="button" data-win="low">Skor terendah</button>
+            </div>
+        </section>
+
+        <!-- Isi papan dan riwayat dibuat oleh js/score.js -->
+        <section id="score-board">
+            <div class="status-panel">
+                <h2 class="panel-label" id="score-heading"></h2>
+                <div id="score-list"></div>
+            </div>
+            <div class="actions" id="score-idle-actions">
+                <button type="button" id="btn-score-add" class="btn-primary">Tambah Ronde</button>
+                <button type="button" id="btn-score-reset" class="btn-secondary">Skor Baru</button>
+            </div>
+            <div class="actions" id="score-entry-actions" hidden>
+                <button type="button" id="btn-score-delete" class="btn-secondary">Hapus</button>
+                <button type="button" id="btn-score-cancel" class="btn-secondary">Batal</button>
+                <button type="button" id="btn-score-save" class="btn-primary">Simpan</button>
+            </div>
+        </section>
+
+        <section class="history-panel" id="score-history">
+            <h2>Riwayat (ketuk nomor ronde untuk mengubah)</h2>
+            <div class="table-scroll"><table id="score-table"></table></div>
+        </section>
     </section>
 </div>
 
