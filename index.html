@@ -18,6 +18,9 @@
     <link rel="icon" type="image/svg+xml" href="assets/teman-main-icon.svg">
     <link rel="apple-touch-icon" href="assets/teman-main-icon-180.png">
     
+    <!-- Refresh di dalam alat: tahan tampilan sampai js/nav.js membuka alatnya, agar menu tidak berkedip -->
+    <script>if (location.hash) document.documentElement.classList.add('is-opening');</script>
+
     <!-- Script di-load dengan 'defer' agar DOM selesai dirender lebih dulu -->
     <script src="js/app.js" defer></script>
     <script src="js/dice.js" defer></script>

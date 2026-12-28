@@ -99,6 +99,9 @@ body {
     flex-direction: column;
 }
 
+/* Dipasang di index.html, dilepas js/nav.js */
+.is-opening .app-container { visibility: hidden; }
+
 .view[hidden],
 .view [hidden] { display: none; }
 
