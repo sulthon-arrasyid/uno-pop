@@ -4,6 +4,7 @@
 (() => {
     const COIN_KEY = 'unoPopCoin';
     const FLIP_MS = 900; // sama dengan durasi .coin.rolling di css/style.css
+    const LAND_SOUND_AT = 0.88; // detik saat koin mendarat di coin.mpeg, pas dengan akhir FLIP_MS
     const FULL_TURNS = 4;
     const SIDES = {
         angka: { label: 'Angka', angle: 0 },
@@ -50,7 +51,8 @@
         const fromAngle = coin.side ? SIDES[coin.side].angle : 0;
         coin.side = Math.random() < 0.5 ? 'angka' : 'gambar';
         save();
-        if (navigator.vibrate) navigator.vibrate([30, 60, 30, 60, 50]);
+        // Getar dibungkus rAF agar tidak memblokir audio di Android PWA
+        if (navigator.vibrate) requestAnimationFrame(() => navigator.vibrate([30, 60, 30, 60, 50]));
 
         const finish = () => {
             flipTimer = null;
@@ -65,6 +67,7 @@
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             finish();
             coinEl.classList.add('rolling');
+            playAudioSafe(sfxCoin, LAND_SOUND_AT); // hasil langsung tampil, jadi cukup bunyi mendarat
             return;
         }
 
@@ -74,6 +77,7 @@
         coinEl.style.setProperty('--from', `${fromAngle}deg`);
         coinEl.style.setProperty('--to', `${FULL_TURNS * 360 + SIDES[coin.side].angle}deg`);
         coinEl.classList.add('rolling');
+        playAudioSafe(sfxCoin); // playAudioSafe dan sfxCoin berasal dari js/app.js
         flipTimer = setTimeout(finish, FLIP_MS);
     }
 

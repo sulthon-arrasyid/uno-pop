@@ -4,6 +4,10 @@
 const sfxDraw = new Audio('assets/audio/draw.mpeg');
 const sfxPop = new Audio('assets/audio/pop.mpeg');
 const sfxUno = new Audio('assets/audio/uno.mpeg');
+const sfxDiceOne = new Audio('assets/audio/dice-one.mpeg');
+const sfxDiceMany = new Audio('assets/audio/dice-many.mpeg');
+const sfxCoin = new Audio('assets/audio/coin.mpeg');
+const allSfx = [sfxDraw, sfxPop, sfxUno, sfxDiceOne, sfxDiceMany, sfxCoin];
 
 // Bisukan semua suara aplikasi (getaran tetap jalan); pilihan diingat antar kunjungan
 const MUTE_KEY = 'unoPopMuted';
@@ -24,7 +28,7 @@ function renderMuteButtons() {
 document.querySelectorAll('[data-mute]').forEach(btn => {
     btn.addEventListener('click', () => {
         isMuted = !isMuted;
-        if (isMuted) [sfxDraw, sfxPop, sfxUno].forEach(sfx => sfx.pause());
+        if (isMuted) allSfx.forEach(sfx => sfx.pause());
         try {
             localStorage.setItem(MUTE_KEY, String(isMuted));
         } catch (error) {
@@ -36,9 +40,9 @@ document.querySelectorAll('[data-mute]').forEach(btn => {
 renderMuteButtons();
 
 // Fungsi pembantu agar error audio lokal tidak membuat web crash
-function playAudioSafe(audioElement) {
+function playAudioSafe(audioElement, startAt = 0) {
     if (isMuted) return;
-    audioElement.currentTime = 0;
+    audioElement.currentTime = startAt;
     audioElement.play().catch(error => {
         console.warn("Audio belum siap atau file tidak ditemukan, abaikan.", error);
     });
