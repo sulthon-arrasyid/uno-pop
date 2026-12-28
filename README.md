@@ -8,6 +8,8 @@ Simulasi kartu **UNO Pop** berbasis web — tarik kartu satu per satu dan lihat 
 
 ## ✨ Fitur Utama
 
+- **Menu Pembuka** — pilih **UNO Pop Deck** atau **Lempar Dadu** saat aplikasi dibuka; ronde UNO Pop yang sedang berjalan tetap tersimpan saat berpindah alat
+- **Lempar Dadu** — 1 sampai 6 dadu bersisi enam, menampilkan tiap dadu dan totalnya
 - **Animasi Flip 3D** — setiap penarikan kartu menampilkan animasi balik kartu tiga dimensi yang mulus
 - **Efek Besar (Big Moments)** — konfeti kanvas saat menarik UNO!, guncangan layar saat menarik POP!
 - **Efek Suara (SFX)** — suara khusus untuk setiap jenis kartu: tarik biasa, POP!, dan UNO!
@@ -24,6 +26,10 @@ Simulasi kartu **UNO Pop** berbasis web — tarik kartu satu per satu dan lihat 
 
 ## 🎮 Cara Bermain
 
+Pilih alat di menu pembuka. Tombol panah di kiri atas (atau tombol kembali di ponsel) membawa kembali ke menu.
+
+### UNO Pop Deck
+
 1. Klik **Ambil Kartu** atau ketuk kartunya untuk menarik kartu dari tumpukan
 2. Kartu **aman** (+0/+1/+2/+3) menambah **Total Akumulasi** sesuai nilainya — ronde berlanjut; jika tumpukan habis, ronde selesai
 3. Kartu **POP!** (+1/+2) mengakhiri ronde — ambil kartu sebanyak total akumulasi ditambah nilai kartu POP! (contoh: akumulasi 4 lalu POP! +2 = ambil 6 kartu)
@@ -31,12 +37,17 @@ Simulasi kartu **UNO Pop** berbasis web — tarik kartu satu per satu dan lihat 
 5. Klik **Ulangi** untuk memulai ronde baru
 6. Klik **ikon gir** di kanan atas untuk menyesuaikan komposisi kartu, lalu klik **Simpan** (ronde baru dimulai jika isi deck berubah). **Reset Deck** mengembalikan jumlah kartu ke pengaturan awal
 
+### Lempar Dadu
+
+1. Pilih jumlah dadu (1 sampai 6)
+2. Klik **Lempar Dadu** atau ketuk dadunya; hasil terakhir tetap ada setelah halaman di-refresh
+
 ---
 
 ## 🏗️ Teknologi
 
 - **100% Vanilla** — HTML5 semantik, CSS3 murni (custom properties, `@keyframes`, Grid, Flexbox), Vanilla JavaScript (ES6+)
-- **PWA** — Service Worker cache-first (`unopop-cache-v11`), `manifest.json` dengan `display: standalone`
+- **PWA** — Service Worker cache-first (`unopop-cache-v12`), `manifest.json` dengan `display: standalone`
 - **Tanpa Dependensi Runtime** — semua aset (font, audio, ikon) di-host lokal dan di-precache; tidak ada CDN
 - **State Management** — satu objek `state` sebagai sumber kebenaran tunggal, di-persist ke `localStorage`
 
@@ -52,7 +63,9 @@ uno-pop/
 ├── css/
 │   └── style.css           # Token tema (:root), layout, animasi, responsif
 ├── js/
-│   └── app.js              # Logika permainan, state, render, audio, konfeti
+│   ├── app.js              # UNO Pop Deck: logika permainan, state, render, audio, konfeti
+│   ├── dice.js             # Lempar Dadu
+│   └── nav.js              # Menu pembuka dan perpindahan layar
 └── assets/
     ├── icon.svg            # Ikon aplikasi vektor (512×512)
     ├── apple-touch-icon.png # Ikon layar utama iPhone (180×180)

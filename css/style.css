@@ -93,12 +93,25 @@ body {
     flex-direction: column;
 }
 
+/* Satu layar per alat; js/nav.js menampilkan salah satunya */
+.view {
+    display: flex;
+    flex-direction: column;
+}
+
+.view[hidden] { display: none; }
+
 .app-header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 12px;
     margin-bottom: 18px;
+}
+
+.app-header h1 {
+    flex: 1;
+    min-width: 0;
+    outline: none;      /* fokus dipindah ke judul saat ganti layar, hanya untuk pembaca layar */
 }
 
 /* Highlight "stabilo" miring di belakang judul (D-08) */
@@ -128,6 +141,11 @@ header h1 .title-mark::before {
     background: var(--brand);
     border-radius: 6px 10px 7px 12px;   /* tepi tidak rata, kesan tangan */
     transform: rotate(-2.5deg) skewX(-4deg);
+}
+
+/* Di layar alat, judul berbagi baris dengan tombol kembali dan ikon pengaturan */
+header .btn-back + h1 .title-mark {
+    font-size: clamp(19px, calc((100vw - 160px) / 8.4), 34px);
 }
 
 /* ============ 3. KOMPONEN ============ */
@@ -527,6 +545,164 @@ button:focus-visible,
 .history-item.red { background-color: var(--danger); }
 .history-item.gold { background-color: var(--special); color: #1A1A1A; }
 
+/* Menu Pembuka */
+.menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.menu-item {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 104px;
+    padding: 14px 16px;
+    text-align: left;
+    background: var(--surface);
+}
+
+.menu-icon { flex: none; width: 64px; height: 64px; }
+.menu-icon rect { stroke: var(--ink); stroke-width: 2.5; }
+.fill-safe { fill: var(--safe); }
+.fill-danger { fill: var(--danger); }
+.fill-brand { fill: var(--brand); }
+.fill-ink { fill: var(--ink); }
+.icon-mark { fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; }
+
+.menu-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.menu-name {
+    font-family: 'Fredoka', 'Segoe UI', system-ui, sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.menu-desc {
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: var(--ink-soft);
+}
+
+.menu-desc.is-running { font-weight: 700; color: var(--ink); }
+
+.menu-arrow {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Lempar Dadu */
+.dice-counts {
+    display: flex;
+    margin-top: 6px;
+    background: var(--surface);
+    border: var(--outline) solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.dice-counts button {
+    min-height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: none;
+    font-family: 'Fredoka', 'Segoe UI', system-ui, sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.dice-counts button + button { border-left: 1px solid var(--line); }
+.dice-counts button[aria-pressed="true"] { background: var(--brand); }
+.dice-counts button:active { transform: none; box-shadow: none; }
+.dice-counts button:focus-visible { outline-offset: -4px; }
+
+/* Tinggi tetap: tombol Lempar tidak bergeser saat jumlah dadu berubah */
+.dice-stage {
+    --die: 80px;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+    gap: 18px;
+    width: 100%;
+    max-width: 300px;
+    height: clamp(224px, 36vh, 310px);
+    margin: 10px auto;
+    cursor: pointer;
+}
+
+.dice-stage[data-count="1"] { --die: 150px; }
+.dice-stage[data-count="2"] { --die: 122px; }
+.dice-stage[data-count="4"] { max-width: 220px; --die: 96px; }
+
+.die {
+    flex: none;
+    width: var(--die);
+    height: var(--die);
+    background: var(--surface);
+    border: 3px solid var(--ink);
+    border-radius: 22%;
+    box-shadow: 4px 4px 0 var(--ink);
+}
+
+.die svg { display: block; width: 100%; height: 100%; fill: var(--ink); }
+
+.die.empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-style: dashed;
+    box-shadow: none;
+    font-family: 'Fredoka', 'Segoe UI', system-ui, sans-serif;
+    font-size: calc(var(--die) * 0.45);
+    font-weight: 700;
+}
+
+.dice-total {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 8px 16px;
+}
+
+#dice-total {
+    min-width: 1.3em;
+    font-family: 'Fredoka', 'Segoe UI', system-ui, sans-serif;
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: center;
+}
+
+/* Hanya untuk pembaca layar */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
 /* ============ 4. ANIMASI ============ */
 
 /* --- ANIMASI 3D FLIP (jangan diubah) --- */
@@ -579,6 +755,22 @@ button:focus-visible,
 }
 .history-item.chip-in { animation: chipIn var(--dur) var(--ease); }
 
+/* Dadu berguling, lalu mendarat */
+@keyframes rollDie {
+    0% { transform: rotate(0) scale(1); }
+    30% { transform: translateY(-16px) rotate(150deg) scale(0.88); }
+    70% { transform: translateY(-6px) rotate(310deg) scale(0.96); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+.die.rolling { animation: rollDie 0.5s ease-out; }
+.die.rolling:nth-child(even) { animation-direction: reverse; }
+
+/* Pengganti guling saat gerak dikurangi: cukup memudar masuk */
+@keyframes fadeDie {
+    from { opacity: 0.2; }
+    to { opacity: 1; }
+}
+
 /* ============ 5. REDUCED-MOTION ============ */
 /* Sapuan lengkap A11Y-01: semua gerak dekoratif dimatikan; flip SENGAJA dipertahankan
    karena merupakan umpan balik esensial bahwa kartu telah ditarik. */
@@ -588,12 +780,19 @@ button:focus-visible,
     .deck-builder { transition: none; }            /* panel slide */
     .app-container.shake { animation: none; }      /* goyangan POP! */
     .history-item.chip-in { animation: none; }     /* kemunculan chip */
+    .die.rolling { animation: fadeDie 0.3s ease; } /* tanpa guling, tetap terlihat ada lemparan baru */
     /* .card.animate-flip TIDAK dimatikan — umpan balik esensial */
 }
 
 /* ============ 6. RESPONSIVE ============ */
 @media (max-width: 400px) {
     .status-message { font-size: 16px; }
+}
+
+@media (max-width: 350px) {
+    .menu-item { gap: 10px; padding: 14px 12px; }
+    .menu-icon { width: 52px; height: 52px; }
+    .menu-name { font-size: 20px; }
 }
 
 /* Layar pendek: rapatkan jarak antarbagian */
