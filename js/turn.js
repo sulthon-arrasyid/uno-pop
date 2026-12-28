@@ -3,7 +3,7 @@
 // ==========================================
 (() => {
     const TURN_KEY = 'unoPopTurn';
-    const SPIN_MS = 900;
+    const SPIN_MS = 900; // sepanjang suara kocokan (assets/audio/shuffle.mpeg)
     const TEAM_COUNTS = [2, 3, 4];
 
     const setPanelOpen = bindPlayersPanel(
@@ -17,6 +17,7 @@
     const stage = document.getElementById('turn-stage');
     const status = document.getElementById('turn-status');
     const btnPick = document.getElementById('btn-pick');
+    const btnMute = document.getElementById('btn-turn-mute');
 
     // result: null, atau daftar kelompok berisi id pemain (mode pertama: satu kelompok, satu id)
     const turn = { mode: 'first', teams: 2, result: null };
@@ -95,6 +96,7 @@
         board.hidden = Players.list.length === 0;
         teamSetup.hidden = turn.mode !== 'teams';
         btnPick.textContent = turn.mode === 'first' ? 'Pilih Pemain' : 'Bagi Tim';
+        btnMute.hidden = turn.mode !== 'first'; // bagi tim langsung jadi, tanpa suara
         btnPick.disabled = Players.list.length < minPlayers();
         renderStage();
     }
@@ -103,6 +105,7 @@
         if (!spin) return;
         clearInterval(spin.names);
         clearTimeout(spin.end);
+        sfxShuffle.pause();
         spin = null;
     }
 
@@ -143,6 +146,8 @@
         let i = 0;
         const next = () => { name.textContent = Players.list[i++ % Players.list.length].name; };
         next();
+        // playAudioSafe dan sfx* berasal dari js/app.js
+        playAudioSafe(sfxShuffle);
         spin = { names: setInterval(next, 80), end: setTimeout(finish, SPIN_MS) };
     }
 

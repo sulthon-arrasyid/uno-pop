@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'unopop-cache-';
-const CACHE_NAME = `${CACHE_PREFIX}v22`;
+const CACHE_NAME = `${CACHE_PREFIX}v23`;
 const urlsToCache = [
   './',
   './index.html',
@@ -24,6 +24,7 @@ const urlsToCache = [
   './assets/audio/dice-one.mpeg',
   './assets/audio/draw.mpeg',
   './assets/audio/pop.mpeg',
+  './assets/audio/shuffle.mpeg',
   './assets/audio/uno.mpeg'
 ];
 
