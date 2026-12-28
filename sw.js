@@ -1,10 +1,11 @@
 const CACHE_PREFIX = 'unopop-cache-';
-const CACHE_NAME = `${CACHE_PREFIX}v23`;
+const CACHE_NAME = `${CACHE_PREFIX}v24`;
 const urlsToCache = [
   './',
   './index.html',
   './css/style.css',
   './js/app.js',
+  './js/attack.js',
   './js/coin.js',
   './js/dice.js',
   './js/nav.js',
@@ -19,6 +20,9 @@ const urlsToCache = [
   './assets/fonts/fredoka-700.woff2',
   './assets/fonts/nunito-400.woff2',
   './assets/fonts/nunito-700.woff2',
+  './assets/audio/attack-few.mpeg',
+  './assets/audio/attack-many.mpeg',
+  './assets/audio/attack-press.mpeg',
   './assets/audio/coin.mpeg',
   './assets/audio/dice-many.mpeg',
   './assets/audio/dice-one.mpeg',

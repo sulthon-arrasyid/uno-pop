@@ -8,7 +8,13 @@ const sfxDiceOne = new Audio('assets/audio/dice-one.mpeg');
 const sfxDiceMany = new Audio('assets/audio/dice-many.mpeg');
 const sfxCoin = new Audio('assets/audio/coin.mpeg');
 const sfxShuffle = new Audio('assets/audio/shuffle.mpeg');
-const allSfx = [sfxDraw, sfxPop, sfxUno, sfxDiceOne, sfxDiceMany, sfxCoin, sfxShuffle];
+const sfxAttackPress = new Audio('assets/audio/attack-press.mpeg');
+const sfxAttackFew = new Audio('assets/audio/attack-few.mpeg');
+const sfxAttackMany = new Audio('assets/audio/attack-many.mpeg');
+const allSfx = [
+    sfxDraw, sfxPop, sfxUno, sfxDiceOne, sfxDiceMany, sfxCoin, sfxShuffle,
+    sfxAttackPress, sfxAttackFew, sfxAttackMany
+];
 
 // Bisukan semua suara aplikasi (getaran tetap jalan); pilihan diingat antar kunjungan
 const MUTE_KEY = 'unoPopMuted';

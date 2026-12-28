@@ -720,6 +720,97 @@ button:focus-visible,
     text-align: center;
 }
 
+/* UNO Flip Attack: panggung terang atau gelap mengikuti sisi mesin */
+.attack-stage {
+    --lid: var(--brand);
+    --body: #5B2E91;
+    position: relative;
+    height: clamp(262px, 44vh, 350px);
+    margin-bottom: 16px;
+    overflow: hidden;
+    background: var(--surface);
+    border: var(--outline) solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: background-color var(--dur) ease;
+}
+
+.attack-stage.is-dark {
+    --lid: #5B2E91;
+    --body: var(--brand);
+    background: #2A1747;
+}
+
+.attack-side {
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.attack-stage.is-dark .attack-side { color: #fff; }
+
+.attack-machine {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    width: 180px;
+    margin-left: -90px;
+}
+
+.attack-machine * { stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.machine-body { fill: var(--body); }
+.machine-lid { fill: var(--lid); }
+.machine-slot { fill: var(--ink); }
+.machine-button { fill: var(--danger); }
+
+/* Titik asal kipas kartu: celah mesin */
+.attack-cards {
+    position: absolute;
+    bottom: 92px;
+    left: 50%;
+}
+
+.attack-card {
+    position: absolute;
+    bottom: 0;
+    left: -24px;
+    width: 48px;
+    height: 72px;
+    background: var(--safe);
+    border: 3px solid var(--ink);
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 3px #fff;
+    transform-origin: bottom center;
+    transform: rotate(var(--angle)) translateY(-58px);
+}
+
+.attack-card:nth-child(4n + 2) { background: var(--danger); }
+.attack-card:nth-child(4n + 3) { background: var(--brand); }
+.attack-card:nth-child(4n) { background: var(--focus); }
+.is-dark .attack-card { background: #E0428C; box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 0 4px #fff; }
+.is-dark .attack-card:nth-child(4n + 2) { background: #12898C; }
+.is-dark .attack-card:nth-child(4n + 3) { background: #F08A1D; }
+.is-dark .attack-card:nth-child(4n) { background: #8450C4; }
+
+/* Tinggi tetap: tombol tidak bergeser saat hasil berganti */
+.status-message.attack-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 60px;
+    margin-bottom: 16px;
+    font-family: 'Fredoka', 'Segoe UI', system-ui, sans-serif;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.status-message.attack-status.ready { font-size: 18px; background: var(--surface); }
+
+#btn-attack-press { flex: 2; }
+
 /* Lempar Koin: dua sisi saling membelakangi, diputar lewat --to */
 .coin-stage {
     display: flex;
@@ -1156,6 +1247,27 @@ button.is-asking { background: var(--danger); color: #fff; }
 }
 .coin.rolling { animation: flipCoin 0.9s; }
 
+/* Mesin bergetar saat ditekan, lalu kartu terlontar satu per satu */
+@keyframes machineHum {
+    0%, 100% { transform: none; }
+    20%, 60% { transform: translate(-3px, 2px) rotate(-1deg); }
+    40%, 80% { transform: translate(3px, 0) rotate(1deg); }
+}
+.attack-machine.rolling { animation: machineHum 0.225s linear 2; }
+
+@keyframes machineFlip {
+    from { transform: perspective(600px) rotateX(-180deg); }
+    to { transform: perspective(600px) rotateX(0); }
+}
+.attack-machine.flipping { animation: machineFlip 0.45s var(--ease); }
+
+@keyframes launchCard {
+    from { opacity: 0; transform: rotate(0) translateY(20px) scale(0.5); }
+    60% { opacity: 1; transform: rotate(var(--angle)) translateY(-78px); }
+    to { opacity: 1; transform: rotate(var(--angle)) translateY(-58px); }
+}
+.attack-card.rolling { animation: launchCard 0.35s ease-out calc(var(--order) * 75ms) backwards; }
+
 /* Pengganti guling saat gerak dikurangi: cukup memudar masuk */
 @keyframes fadeDie {
     from { opacity: 0.2; }
@@ -1175,6 +1287,10 @@ button.is-asking { background: var(--danger); color: #fff; }
     /* Pudar per sisi: opacity pada .coin meratakan 3D dan memperlihatkan sisi yang salah */
     .coin.rolling { animation: none; }
     .coin.rolling .coin-face { animation: fadeDie 0.3s ease; }
+    .attack-machine.rolling,
+    .attack-machine.flipping,
+    .attack-card.rolling { animation: fadeDie 0.3s ease; }
+    .attack-stage { transition: none; }
     /* .card.animate-flip TIDAK dimatikan — umpan balik esensial */
 }
 

@@ -23,6 +23,7 @@
 
     <!-- Script di-load dengan 'defer' agar DOM selesai dirender lebih dulu -->
     <script src="js/app.js" defer></script>
+    <script src="js/attack.js" defer></script>
     <script src="js/dice.js" defer></script>
     <script src="js/coin.js" defer></script>
     <script src="js/players.js" defer></script>
@@ -59,6 +60,19 @@
                 <span class="menu-text">
                     <span class="menu-name">UNO Pop Deck</span>
                     <span class="menu-desc" id="menu-deck-desc">Tarik kartu sampai POP! atau UNO!</span>
+                </span>
+                <svg class="menu-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7l-7 7"/></svg>
+            </button>
+            <button type="button" class="menu-item" data-open="attack">
+                <svg class="menu-icon" viewBox="0 0 64 64" aria-hidden="true">
+                    <rect class="fill-safe" x="15" y="6" width="17" height="26" rx="3" transform="rotate(-16 23 19)"/>
+                    <rect class="fill-danger" x="32" y="6" width="17" height="26" rx="3" transform="rotate(16 41 19)"/>
+                    <path class="fill-brand" d="M7 56V44c0-12 10-19 25-19s25 7 25 19v12z"/>
+                    <circle class="fill-danger" cx="32" cy="45" r="6"/>
+                </svg>
+                <span class="menu-text">
+                    <span class="menu-name">UNO Flip Attack</span>
+                    <span class="menu-desc">Mesin pelontar untuk kartu UNO Flip</span>
                 </span>
                 <svg class="menu-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7l-7 7"/></svg>
             </button>
@@ -248,6 +262,44 @@
             <h2>Riwayat (<span id="history-count">0</span> ditarik)</h2>
             <div id="history-list" class="history-list"></div>
         </section>
+    </section>
+
+    <!-- UNO Flip Attack -->
+    <section class="view" data-view="attack" hidden>
+        <header class="app-header">
+            <button type="button" class="btn-icon btn-back" aria-label="Kembali ke menu">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 12H5M11 5.5L4.5 12L11 18.5"/>
+                </svg>
+            </button>
+            <h1 tabindex="-1"><span class="title-mark">Flip Attack</span></h1>
+            <button type="button" class="btn-icon btn-mute" data-mute aria-label="Bisukan suara">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path class="speaker" d="M3.5 9.5h4l5-4.5v14l-5-4.5h-4z"/>
+                    <path class="waves" d="M16 9.2a4 4 0 0 1 0 5.6M18.8 6.5a8 8 0 0 1 0 11"/>
+                    <path class="mute-cross" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/>
+                </svg>
+            </button>
+        </header>
+
+        <!-- Kartu dan sisi mesin diatur oleh js/attack.js; hasilnya dibacakan lewat #attack-status -->
+        <div class="attack-stage" id="attack-stage" aria-hidden="true">
+            <span class="attack-side" id="attack-side"></span>
+            <div class="attack-cards" id="attack-cards"></div>
+            <svg class="attack-machine" id="attack-machine" viewBox="0 0 200 124" aria-hidden="true">
+                <path class="machine-body" d="M12 112V70C12 30 44 8 100 8s88 22 88 62v42a8 8 0 0 1-8 8H20a8 8 0 0 1-8-8z"/>
+                <path class="machine-lid" d="M34 78V62C34 36 58 22 100 22s66 14 66 40v16z"/>
+                <rect class="machine-slot" x="52" y="34" width="96" height="13" rx="6.5"/>
+                <circle class="machine-button" cx="100" cy="97" r="14"/>
+            </svg>
+        </div>
+
+        <div id="attack-status" class="status-message attack-status ready" role="status" aria-live="polite"></div>
+
+        <div class="actions">
+            <button type="button" id="btn-attack-press" class="btn-primary">Tekan Tombol</button>
+            <button type="button" id="btn-attack-flip" class="btn-secondary">Flip</button>
+        </div>
     </section>
 
     <!-- Lempar Dadu -->
