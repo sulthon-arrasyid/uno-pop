@@ -42,7 +42,7 @@
     <!-- Panel Pengaturan Deck -->
     <section class="deck-builder" id="deck-builder-panel">
         <h2>Atur Deck</h2>
-        <p class="deck-hint">Satu kartu +0 selalu ada di deck.</p>
+        <p class="deck-hint">Satu kartu +0 selalu ada. Menyimpan perubahan memulai ronde baru.</p>
         <div class="deck-rows">
             <div class="deck-row">
                 <span class="history-item green">+1</span>
@@ -93,7 +93,10 @@
                 </div>
             </div>
         </div>
-        <button type="button" id="btn-save-deck" class="btn-primary">Simpan &amp; Reset</button>
+        <div class="deck-actions">
+            <button type="button" id="btn-default-deck" class="btn-secondary">Reset Deck</button>
+            <button type="button" id="btn-save-deck" class="btn-primary">Simpan</button>
+        </div>
     </section>
 
     <!-- Status Permainan -->
@@ -121,11 +124,11 @@
     <!-- Tombol Aksi -->
     <section class="actions">
         <button id="btn-draw" class="btn-primary">Ambil Kartu</button>
-        <button id="btn-reset" class="btn-secondary" aria-label="Reset tumpukan">
+        <button id="btn-reset" class="btn-secondary" aria-label="Ulangi ronde">
             <svg class="icon-reset" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M4 5v5h5M4.6 10A8 8 0 1 1 4 13.5"/>
             </svg>
-            Reset
+            Ulangi
         </button>
     </section>
 

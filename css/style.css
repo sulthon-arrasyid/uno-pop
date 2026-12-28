@@ -256,10 +256,10 @@ header h1 .title-mark::before {
     box-shadow: none;
 }
 
-/* Tombol Simpan di dalam deck-builder — harus full-width */
-#btn-save-deck {
-    width: 100%;
-    margin-top: 4px;
+/* Aksi deck-builder: Reset Deck (kembali ke jumlah awal) dan Simpan */
+.deck-actions {
+    display: flex;
+    gap: 12px;
 }
 
 .stats {
@@ -447,7 +447,7 @@ button:focus-visible,
 
 #btn-draw { flex: 2; }
 
-/* Ronde selesai: Reset jadi aksi utama (posisi tetap, agar tidak salah tekan) */
+/* Ronde selesai: Ulangi jadi aksi utama (posisi tetap, agar tidak salah tekan) */
 #btn-draw:disabled + #btn-reset { background: var(--brand); }
 
 #btn-reset {

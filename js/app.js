@@ -50,6 +50,7 @@ const DOM = {
     btnDraw: document.getElementById('btn-draw'),
     btnReset: document.getElementById('btn-reset'),
     btnToggleSettings: document.getElementById('btn-toggle-settings'),
+    btnDefaultDeck: document.getElementById('btn-default-deck'),
     btnSaveDeck: document.getElementById('btn-save-deck'),
     deckBuilderPanel: document.getElementById('deck-builder-panel'),
     historyList: document.getElementById('history-list'),
@@ -224,6 +225,12 @@ function restoreDeckInputs() {
     });
 }
 
+// Bandingkan isi dua deck tanpa memedulikan urutan kartu
+function isSameDeck(a, b) {
+    const contents = cards => cards.map(card => card.label).sort().join();
+    return contents(a) === contents(b);
+}
+
 function shuffleArray(array) {
     const shuffled = [...array];
     for (let i = shuffled.length - 1; i > 0; i--) {
@@ -379,9 +386,17 @@ DOM.btnToggleSettings.addEventListener('click', () => {
     setPanelOpen(open);
 });
 
-// Tombol Simpan Setting Deck
+// Tombol Reset Deck — kembalikan angka ke jumlah awal di index.html; baru berlaku setelah Simpan
+DOM.btnDefaultDeck.addEventListener('click', () => {
+    DOM.deckBuilderPanel.querySelectorAll('input').forEach(input => {
+        input.value = input.defaultValue;
+    });
+});
+
+// Tombol Simpan — ronde baru hanya dimulai jika isi deck berubah
 DOM.btnSaveDeck.addEventListener('click', () => {
-    startRound(buildCustomDeck());
+    const newDeck = buildCustomDeck();
+    if (!isSameDeck(newDeck, [...state.deck, ...state.drawnCards])) startRound(newDeck);
     restoreDeckInputs(); // tampilkan jumlah yang benar-benar dipakai
     setPanelOpen(false);
 });
@@ -396,10 +411,10 @@ DOM.deckBuilderPanel.addEventListener('click', (e) => {
     input.value = clampQty(input, readQty(input.id) + step);
 });
 
-// Tombol Main & Reset
+// Tombol Main & Ulangi
 DOM.btnDraw.addEventListener('click', drawCard);
 DOM.activeCard.addEventListener('click', drawCard);
-// Reset mengocok ulang kartu ronde ini; pengaturan yang belum disimpan tidak ikut terpakai
+// Ulangi mengocok ulang kartu ronde ini; pengaturan yang belum disimpan tidak ikut terpakai
 DOM.btnReset.addEventListener('click', () => startRound([...state.deck, ...state.drawnCards]));
 
 // Mulai Game
