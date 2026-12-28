@@ -16,6 +16,7 @@ Simulasi kartu **UNO Pop** berbasis web — tarik kartu satu per satu dan lihat 
 - **Animasi Flip 3D** — setiap penarikan kartu menampilkan animasi balik kartu tiga dimensi yang mulus
 - **Efek Besar (Big Moments)** — konfeti kanvas saat menarik UNO!, guncangan layar saat menarik POP!
 - **Efek Suara (SFX)** — suara khusus untuk setiap jenis kartu: tarik biasa, POP!, dan UNO!
+- **Bisukan Suara** — ikon speaker di menu dan di Timer Giliran mematikan semua suara aplikasi; getaran tetap jalan
 - **Haptic Feedback** — getaran singkat melalui `navigator.vibrate` pada perangkat yang mendukung
 - **Deck Builder Kustom** — atur jumlah kartu +1/+2/+3 (aman), POP! +1/+2, dan UNO! sesuai keinginan
 - **Riwayat Penarikan** — chip berwarna mencatat semua kartu yang telah ditarik dalam sesi ini
@@ -66,7 +67,7 @@ Pilih alat di menu pembuka. Tombol panah di kiri atas (atau tombol kembali di po
 ## 🏗️ Teknologi
 
 - **100% Vanilla** — HTML5 semantik, CSS3 murni (custom properties, `@keyframes`, Grid, Flexbox), Vanilla JavaScript (ES6+)
-- **PWA** — Service Worker cache-first (`unopop-cache-v15`), `manifest.json` dengan `display: standalone`
+- **PWA** — Service Worker cache-first (`unopop-cache-v16`), `manifest.json` dengan `display: standalone`
 - **Tanpa Dependensi Runtime** — semua aset (font, audio, ikon) di-host lokal dan di-precache; tidak ada CDN
 - **State Management** — satu objek `state` sebagai sumber kebenaran tunggal, di-persist ke `localStorage`
 

@@ -5,8 +5,39 @@ const sfxDraw = new Audio('assets/audio/draw.mpeg');
 const sfxPop = new Audio('assets/audio/pop.mpeg');
 const sfxUno = new Audio('assets/audio/uno.mpeg');
 
+// Bisukan semua suara aplikasi (getaran tetap jalan); pilihan diingat antar kunjungan
+const MUTE_KEY = 'unoPopMuted';
+let isMuted = false;
+try {
+    isMuted = localStorage.getItem(MUTE_KEY) === 'true';
+} catch (error) {
+    console.warn('Pilihan suara tidak bisa dibaca, suara menyala.', error);
+}
+
+function renderMuteButtons() {
+    document.querySelectorAll('[data-mute]').forEach(btn => {
+        btn.classList.toggle('is-muted', isMuted);
+        btn.setAttribute('aria-pressed', String(isMuted));
+    });
+}
+
+document.querySelectorAll('[data-mute]').forEach(btn => {
+    btn.addEventListener('click', () => {
+        isMuted = !isMuted;
+        if (isMuted) [sfxDraw, sfxPop, sfxUno].forEach(sfx => sfx.pause());
+        try {
+            localStorage.setItem(MUTE_KEY, String(isMuted));
+        } catch (error) {
+            console.warn('Pilihan suara tidak bisa disimpan.', error);
+        }
+        renderMuteButtons();
+    });
+});
+renderMuteButtons();
+
 // Fungsi pembantu agar error audio lokal tidak membuat web crash
 function playAudioSafe(audioElement) {
+    if (isMuted) return;
     audioElement.currentTime = 0;
     audioElement.play().catch(error => {
         console.warn("Audio belum siap atau file tidak ditemukan, abaikan.", error);

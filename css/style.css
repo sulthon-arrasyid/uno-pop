@@ -513,6 +513,13 @@ button:focus-visible,
 .btn-icon.is-active svg:not(.icon-close) { display: none; }
 .btn-icon.is-active .icon-close { display: block; }
 
+/* Tombol bisukan suara */
+.btn-mute .speaker { fill: var(--brand); }
+.btn-mute .mute-cross { display: none; }
+.btn-mute.is-muted .speaker { fill: var(--disabled); }
+.btn-mute.is-muted .waves { display: none; }
+.btn-mute.is-muted .mute-cross { display: block; }
+
 /* Riwayat */
 .history-panel h2 {
     font-family: 'Nunito', 'Segoe UI', Roboto, system-ui, sans-serif;
