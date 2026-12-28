@@ -35,7 +35,7 @@
     }
 
     function beep(frequency, delay, length) {
-        if (!audio) return;
+        if (!audio || isMuted) return; // isMuted berasal dari js/app.js
         const start = audio.currentTime + delay;
         const tone = audio.createOscillator();
         const volume = audio.createGain();

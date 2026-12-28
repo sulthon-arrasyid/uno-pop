@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'unopop-cache-';
-const CACHE_NAME = `${CACHE_PREFIX}v15`;
+const CACHE_NAME = `${CACHE_PREFIX}v16`;
 const urlsToCache = [
   './',
   './index.html',
