@@ -1,6 +1,6 @@
 # 🃏 UNO Pop Deck Simulator
 
-Simulasi kartu **UNO Pop** berbasis web — tarik kartu satu per satu, kumpulkan poin aman, dan bertahan hingga kartu POP! atau UNO! muncul. Dibangun 100% dengan HTML5, CSS3, dan Vanilla JavaScript — tanpa framework, tanpa build step, berjalan penuh secara offline.
+Simulasi kartu **UNO Pop** berbasis web — tarik kartu satu per satu dan lihat akumulasi bertambah hingga kartu POP! atau UNO! muncul. Dibangun 100% dengan HTML5, CSS3, dan Vanilla JavaScript — tanpa framework, tanpa build step, berjalan penuh secara offline.
 
 🌐 **[Mainkan Versi Live (GitHub Pages)](https://sulthon-arrasyid.github.io/uno-pop/)**
 
@@ -25,9 +25,9 @@ Simulasi kartu **UNO Pop** berbasis web — tarik kartu satu per satu, kumpulkan
 ## 🎮 Cara Bermain
 
 1. Klik **Ambil Kartu** untuk menarik kartu dari tumpukan
-2. Kartu **aman** (+1/+2/+3) menambah poin akumulasi — lanjutkan atau berhenti kapan saja
-3. Kartu **POP!** mengakhiri ronde — semua poin akumulasi hangus
-4. Kartu **UNO!** mengakhiri ronde dengan konfeti — poin akumulasi terkunci sebagai skor
+2. Kartu **aman** (+0/+1/+2/+3) menambah **Total Akumulasi** sesuai nilainya — ronde berlanjut; jika tumpukan habis, ronde selesai
+3. Kartu **POP!** (+1/+2) mengakhiri ronde — ambil kartu sebanyak total akumulasi ditambah nilai kartu POP! (contoh: akumulasi 4 lalu POP! +2 = ambil 6 kartu)
+4. Kartu **UNO!** mengakhiri ronde dengan konfeti — buang kartu hingga sisa 1
 5. Klik **Reset Tumpukan** untuk memulai ronde baru
 6. Klik **⚙️ Atur Deck Custom** untuk menyesuaikan komposisi kartu, lalu klik **Simpan & Reset**
 
