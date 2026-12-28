@@ -1,10 +1,11 @@
 const CACHE_PREFIX = 'unopop-cache-';
-const CACHE_NAME = `${CACHE_PREFIX}v17`;
+const CACHE_NAME = `${CACHE_PREFIX}v18`;
 const urlsToCache = [
   './',
   './index.html',
   './css/style.css',
   './js/app.js',
+  './js/coin.js',
   './js/dice.js',
   './js/nav.js',
   './js/players.js',

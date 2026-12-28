@@ -1,6 +1,6 @@
 # 🎲 Teman Main
 
-Teman main board game berbasis web — simulasi kartu **UNO Pop Deck**, lempar dadu, catat skor, pilih siapa duluan, dan timer giliran dalam satu aplikasi. Dibangun 100% dengan HTML5, CSS3, dan Vanilla JavaScript — tanpa framework, tanpa build step, berjalan penuh secara offline.
+Teman main board game berbasis web — simulasi kartu **UNO Pop Deck**, lempar dadu, lempar koin, catat skor, pilih siapa duluan, dan timer giliran dalam satu aplikasi. Dibangun 100% dengan HTML5, CSS3, dan Vanilla JavaScript — tanpa framework, tanpa build step, berjalan penuh secara offline.
 
 🌐 **[Mainkan Versi Live (GitHub Pages)](https://sulthon-arrasyid.github.io/uno-pop/)**
 
@@ -8,8 +8,9 @@ Teman main board game berbasis web — simulasi kartu **UNO Pop Deck**, lempar d
 
 ## ✨ Fitur Utama
 
-- **Menu Pembuka** — pilih **UNO Pop Deck**, **Lempar Dadu**, **Catat Skor**, **Siapa Duluan**, atau **Timer Giliran** saat aplikasi dibuka; ronde UNO Pop yang sedang berjalan tetap tersimpan saat berpindah alat
+- **Menu Pembuka** — pilih **UNO Pop Deck**, **Lempar Dadu**, **Lempar Koin**, **Catat Skor**, **Siapa Duluan**, atau **Timer Giliran** saat aplikasi dibuka; ronde UNO Pop yang sedang berjalan tetap tersimpan saat berpindah alat
 - **Lempar Dadu** — 1 sampai 6 dadu bersisi enam, menampilkan tiap dadu dan totalnya
+- **Lempar Koin** — satu koin dengan sisi angka atau gambar, peluangnya sama
 - **Catat Skor** — catat poin tiap ronde untuk maksimal 12 pemain, lengkap dengan total, riwayat yang bisa diubah, dan pilihan skor tertinggi atau terendah yang menang
 - **Siapa Duluan** — pilih pemain pertama secara acak, atau bagi pemain ke 2 sampai 4 tim; memakai daftar pemain yang sama dengan Catat Skor
 - **Timer Giliran** — hitung mundur 15 detik sampai 2 menit dengan bunyi dan getaran; tetap berjalan saat membuka alat lain
@@ -46,6 +47,10 @@ Pilih alat di menu pembuka. Tombol panah di kiri atas (atau tombol kembali di po
 1. Pilih jumlah dadu (1 sampai 6)
 2. Klik **Lempar Dadu** atau ketuk dadunya; hasil terakhir tetap ada setelah halaman di-refresh
 
+### Lempar Koin
+
+1. Klik **Lempar Koin** atau ketuk koinnya; hasil terakhir tetap ada setelah halaman di-refresh
+
 ### Catat Skor
 
 1. Masukkan nama pemain. Klik **ikon pemain** di kanan atas untuk mengubahnya nanti, atau untuk memilih skor tertinggi atau terendah yang menang
@@ -67,7 +72,7 @@ Pilih alat di menu pembuka. Tombol panah di kiri atas (atau tombol kembali di po
 ## 🏗️ Teknologi
 
 - **100% Vanilla** — HTML5 semantik, CSS3 murni (custom properties, `@keyframes`, Grid, Flexbox), Vanilla JavaScript (ES6+)
-- **PWA** — Service Worker cache-first (`unopop-cache-v17`), `manifest.json` dengan `display: standalone`
+- **PWA** — Service Worker cache-first (`unopop-cache-v18`), `manifest.json` dengan `display: standalone`
 - **Tanpa Dependensi Runtime** — semua aset (font, audio, ikon) di-host lokal dan di-precache; tidak ada CDN
 - **State Management** — satu objek `state` sebagai sumber kebenaran tunggal, di-persist ke `localStorage`
 
@@ -84,6 +89,7 @@ uno-pop/
 │   └── style.css           # Token tema (:root), layout, animasi, responsif
 ├── js/
 │   ├── app.js              # UNO Pop Deck: logika permainan, state, render, audio, konfeti
+│   ├── coin.js             # Lempar Koin
 │   ├── dice.js             # Lempar Dadu
 │   ├── nav.js              # Menu pembuka dan perpindahan layar
 │   ├── players.js          # Daftar pemain bersama
