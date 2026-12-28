@@ -196,6 +196,15 @@ function buildCustomDeck() {
     return newDeck;
 }
 
+// Isi ulang input dari kartu dalam permainan tersimpan, agar Reset memakai deck yang sama
+function restoreDeckInputs() {
+    const cards = [...state.deck, ...state.drawnCards];
+    ['plus1', 'plus2', 'plus3', 'pop1', 'pop2', 'uno'].forEach(key => {
+        document.getElementById(`input-${key}`).value =
+            cards.filter(card => card.label === CARDS[key].label).length;
+    });
+}
+
 function shuffleArray(array) {
     const shuffled = [...array];
     for (let i = shuffled.length - 1; i > 0; i--) {
@@ -211,6 +220,7 @@ function shuffleArray(array) {
 function initGame(forceReset = false) {
     // Jika tidak dipaksa reset dan memori ada, muat ulang
     if (!forceReset && loadState()) {
+        restoreDeckInputs();
         render();
         return;
     }

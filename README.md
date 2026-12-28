@@ -14,7 +14,7 @@ Simulasi kartu **UNO Pop** berbasis web — tarik kartu satu per satu dan lihat 
 - **Haptic Feedback** — getaran singkat melalui `navigator.vibrate` pada perangkat yang mendukung
 - **Deck Builder Kustom** — atur jumlah kartu +1/+2/+3 (aman), POP! +1/+2, dan UNO! sesuai keinginan
 - **Riwayat Penarikan** — chip berwarna mencatat semua kartu yang telah ditarik dalam sesi ini
-- **Penyimpanan Otomatis** — status permainan tersimpan di `localStorage`; permainan berlanjut setelah halaman di-refresh
+- **Penyimpanan Otomatis** — status permainan tersimpan di `localStorage`; permainan dan komposisi deck kustom tetap ada setelah halaman di-refresh
 - **PWA + Offline** — dapat diinstal ke layar utama smartphone dan berjalan tanpa koneksi internet setelah muat pertama
 - **Responsif** — dioptimalkan untuk dimainkan di ponsel (target sentuh ≥44px) maupun desktop
 - **Aksesibilitas Gerak** — semua animasi dekoratif mematuhi `prefers-reduced-motion`; animasi flip tetap aktif sebagai umpan balik esensial
@@ -36,7 +36,7 @@ Simulasi kartu **UNO Pop** berbasis web — tarik kartu satu per satu dan lihat 
 ## 🏗️ Teknologi
 
 - **100% Vanilla** — HTML5 semantik, CSS3 murni (custom properties, `@keyframes`, Grid, Flexbox), Vanilla JavaScript (ES6+)
-- **PWA** — Service Worker cache-first (`unopop-cache-v5`), `manifest.json` dengan `display: standalone`
+- **PWA** — Service Worker cache-first (`unopop-cache-v8`), `manifest.json` dengan `display: standalone`
 - **Tanpa Dependensi Runtime** — semua aset (font, audio, ikon) di-host lokal dan di-precache; tidak ada CDN
 - **State Management** — satu objek `state` sebagai sumber kebenaran tunggal, di-persist ke `localStorage`
 
