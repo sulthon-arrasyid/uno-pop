@@ -1,4 +1,4 @@
-const CACHE_NAME = 'unopop-cache-v8';
+const CACHE_NAME = 'unopop-cache-v9';
 const urlsToCache = [
   './',
   './index.html',
@@ -6,6 +6,7 @@ const urlsToCache = [
   './js/app.js',
   './manifest.json',
   './assets/icon.svg',
+  './assets/apple-touch-icon.png',
   './assets/fonts/fredoka-600.woff2',
   './assets/fonts/fredoka-700.woff2',
   './assets/fonts/nunito-400.woff2',

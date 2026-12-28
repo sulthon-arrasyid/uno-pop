@@ -25,6 +25,9 @@
 
     /* Pola titik (halus tapi terlihat) */
     --dot: rgba(26,26,26,0.12);
+    --disabled: #E6DDC6;
+    --focus: #1D5FD1;       /* cincin fokus keyboard */
+    --line: rgba(26,26,26,0.14);   /* pemisah tipis di dalam panel */
 
     /* Gerak */
     --dur-fast: 120ms;
@@ -77,6 +80,7 @@ body {
     font-weight: 400;
     line-height: 1.5;
     -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;     /* ketuk cepat tidak memicu zoom; cubit untuk zoom tetap bisa */
 }
 
 .app-container {
@@ -84,13 +88,17 @@ body {
     margin: 0 auto;
     padding: 20px;
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
 }
 
-header h1 {
-    text-align: center;
-    margin-bottom: 20px;
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
 }
 
 /* Highlight "stabilo" miring di belakang judul (D-08) */
@@ -99,11 +107,12 @@ header h1 .title-mark {
     display: inline-block;
     font-family: 'Fredoka', 'Segoe UI', system-ui, sans-serif;
     color: var(--ink);
-    font-size: 34px;
+    font-size: clamp(24px, 7.6vw, 34px);
+    white-space: nowrap;
     font-weight: 700;
     line-height: 1.1;
     text-transform: uppercase;
-    letter-spacing: 2px;
+    letter-spacing: 1px;
     padding: 2px 10px;
     isolation: isolate;
 }
@@ -144,93 +153,91 @@ header h1 .title-mark::before {
     max-height: 0;
     opacity: 0;
     transform: translateY(-6px);
+    visibility: hidden;     /* panel tertutup tidak bisa difokus keyboard */
     padding: 0 16px;
+    border-width: 0 var(--outline);
     margin-bottom: 0;
     transition: max-height var(--dur) var(--ease),
                 opacity var(--dur) ease,
                 transform var(--dur) ease,
                 padding var(--dur) ease,
-                margin var(--dur) ease;
+                margin var(--dur) ease,
+                visibility 0s linear var(--dur);
 }
 
 .deck-builder.is-open {
     max-height: 700px;
     opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
     transform: none;
     padding: 16px;
+    border-width: var(--outline);
     margin-bottom: 20px;
 }
 
-.deck-builder h3 {
+.deck-builder h2 {
     font-family: 'Fredoka', 'Segoe UI', system-ui, sans-serif;
-    margin-bottom: 12px;
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 600;
-    color: var(--ink);
+    line-height: 1.2;
 }
 
-/* Grid pengaturan deck, dikelompokkan per tipe */
-.deck-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    margin-bottom: 14px;
-}
-
-.deck-group {
-    min-width: 0;
-}
-
-/* UNO! group membentang penuh — hanya punya satu stepper */
-.deck-group:last-child {
-    grid-column: 1 / -1;
-}
-
-.deck-group h4 {
-    font-family: 'Fredoka', 'Segoe UI', system-ui, sans-serif;
-    font-size: 0.95rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+.deck-hint {
+    font-size: 14px;
+    color: var(--ink-soft);
     margin-bottom: 8px;
 }
 
-.group-safe { color: var(--safe); }
-.group-pop { color: var(--danger); }
-.group-uno { color: var(--special); }
+/* Satu baris per jenis kartu: chip kartu di kiri, stepper di kanan */
+.deck-rows {
+    margin-bottom: 14px;
+}
+
+.deck-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 0;
+}
+
+.deck-row + .deck-row {
+    border-top: 1px solid var(--line);
+}
 
 .stepper {
     display: flex;
     align-items: center;
-    gap: 4px;
-    margin-bottom: 8px;
+    gap: 8px;
 }
 
 .stepper input {
-    width: 36px;
+    width: 48px;
+    height: 44px;
     text-align: center;
     background: var(--bg);
     color: var(--ink);
     border: var(--outline) solid var(--ink);
     border-radius: var(--radius-sm);
-    padding: 4px 2px;
     font-family: 'Fredoka', 'Segoe UI', system-ui, sans-serif;
-    font-size: 1rem;
+    font-size: 18px;
     font-weight: 600;
+    -moz-appearance: textfield;
+    appearance: textfield;
 }
 
-.stepper-label {
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--ink-soft);
-    min-width: 24px;
-    text-align: center;
+/* Panah bawaan browser disembunyikan — sudah ada tombol +/- */
+.stepper input::-webkit-inner-spin-button,
+.stepper input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
 }
 
 /* Tombol stepper +/- (mewarisi outline + shadow + push-down dari `button`) */
 .step {
     flex: 0 0 auto;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     min-height: auto;
     padding: 0;
     border-radius: var(--radius-sm);
@@ -255,48 +262,64 @@ header h1 .title-mark::before {
     margin-top: 4px;
 }
 
-.status-row {
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: 14px;
+}
+
+.stat {
     display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    font-size: 15px;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat + .stat {
+    border-left: 1px solid var(--line);
+}
+
+.stat-label {
+    font-size: 14px;
     font-weight: 700;
-    margin-bottom: 12px;
+    color: var(--ink-soft);
 }
 
 #deck-count, #accum-count {
     font-family: 'Fredoka', 'Segoe UI', system-ui, sans-serif;
-    font-size: 20px;
+    font-size: 28px;
     font-weight: 600;
+    line-height: 1.15;
 }
 
 .status-message {
     text-align: center;
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 700;
     line-height: 1.3;
-    padding: 14px 12px;
-    border-radius: 8px;
-    transition: all var(--dur) ease;
+    padding: 10px 8px;
+    border: var(--outline) solid var(--ink);
+    border-radius: var(--radius-sm);
+    text-wrap: balance;
+    transition: background-color var(--dur) ease, color var(--dur) ease;
 }
 
-.status-message.ready { background-color: var(--bg); color: var(--ink); border: var(--outline) solid var(--ink); }
+.status-message.ready { background-color: var(--bg); color: var(--ink); }
 .status-message.safe { background-color: var(--safe); color: white; }
 .status-message.danger { background-color: var(--danger); color: white; }
 .status-message.warning { background-color: var(--special); color: #111; }
 
 /* Tampilan Kartu Utama */
 .card-display {
-    flex-grow: 1;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 25px 0;
+    margin: 4px 0 26px;
 }
 
 .card {
-    width: 200px;
-    height: 300px;
+    position: relative;
+    height: clamp(210px, 38vh, 330px);   /* menyesuaikan tinggi layar agar tombol tetap terlihat */
+    aspect-ratio: 2 / 3;
     border-radius: 18px;
     display: flex;
     flex-direction: column;
@@ -313,13 +336,22 @@ header h1 .title-mark::before {
     word-break: break-word;
 }
 
+/* Bingkai dalam, seperti kartu sungguhan */
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 3px solid rgba(255, 255, 255, 0.75);
+    border-radius: 10px;
+    pointer-events: none;
+}
+
 /* Kartu aksen datar (hijau/merah) */
 .card.green { background-color: var(--safe); color: #fff; }
 .card.red { background-color: var(--danger); color: #fff; }
 
 /* Kartu UNO! — emas metalik + glow + shine (lihat ANIMASI) */
 .card.gold {
-    position: relative;
     overflow: hidden;
     background: linear-gradient(135deg, #C8920A 0%, #F2B705 40%, #FFE08A 55%, #F2B705 70%, #C8920A 100%);
     color: #1A1A1A;
@@ -350,6 +382,8 @@ header h1 .title-mark::before {
     animation: idlePulse 2.4s ease-in-out infinite;
 }
 
+.card.empty::before { content: none; }
+
 .card.empty::after {
     content: "Tap untuk menarik";
     font-family: 'Nunito', 'Segoe UI', sans-serif;
@@ -358,6 +392,9 @@ header h1 .title-mark::before {
     color: var(--ink-soft);
     margin-top: 8px;
 }
+
+/* Kartu bisa diketuk selama masih ada giliran */
+.app-container:has(#btn-draw:not(:disabled)) .card { cursor: pointer; }
 
 /* Tombol Aksi */
 .actions {
@@ -387,21 +424,81 @@ button:active:not(:disabled) {
     box-shadow: 1px 1px 0 var(--ink);
 }
 
-button:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
+button:disabled {
+    background: var(--disabled);
+    border-color: var(--ink-soft);
+    color: var(--ink-soft);
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+button:focus-visible,
+.stepper input:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+}
 
 .btn-primary { background: var(--brand); color: var(--ink); }
-.btn-primary:hover:not(:disabled) { filter: brightness(1.04); }
 .btn-secondary { background: var(--surface); color: var(--ink); }
-.btn-secondary:hover:not(:disabled) { filter: brightness(0.98); }
+@media (hover: hover) {
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.04); }
+    .btn-secondary:hover:not(:disabled) { filter: brightness(0.98); }
+}
+
+#btn-draw { flex: 2; }
+
+/* Ronde selesai: Reset jadi aksi utama (posisi tetap, agar tidak salah tekan) */
+#btn-draw:disabled + #btn-reset { background: var(--brand); }
+
+#btn-reset {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* Tombol ikon (pengaturan) */
+.btn-icon {
+    flex: 0 0 48px;
+    height: 48px;
+    min-height: 48px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface);
+}
+
+.btn-icon svg { width: 28px; height: 28px; }
+.icon-reset { width: 20px; height: 20px; }
+
+.btn-icon svg,
+.icon-reset {
+    flex: none;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.icon-reset,
+.icon-close { stroke-width: 2.6; }
+.icon-gear path { fill: var(--brand); }
+.icon-gear circle { fill: var(--surface); }
+.icon-close { display: none; }
+
+.btn-icon.is-active { background: var(--brand); }
+.btn-icon.is-active .icon-gear { display: none; }
+.btn-icon.is-active .icon-close { display: block; }
 
 /* Riwayat */
-.history-panel h3 {
-    font-family: 'Fredoka', 'Segoe UI', system-ui, sans-serif;
-    font-size: 0.9rem;
+.history-panel h2 {
+    font-family: 'Nunito', 'Segoe UI', Roboto, system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
     color: var(--ink-soft);
-    margin-bottom: 12px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    margin-bottom: 10px;
 }
 
 .history-list {
@@ -410,12 +507,18 @@ button:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow
     gap: 8px;
 }
 
+.history-list:empty::before {
+    content: "Belum ada kartu yang ditarik.";
+    font-size: 15px;
+}
+
 .history-item {
-    padding: 6px 12px;
+    padding: 4px 12px;
     border: var(--outline) solid var(--ink);
     border-radius: var(--radius-sm);
-    font-size: 0.9rem;
-    font-weight: 700;
+    font-family: 'Fredoka', 'Segoe UI', system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
     color: #fff;
     box-shadow: 2px 2px 0 var(--ink);
 }
@@ -490,7 +593,13 @@ button:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow
 
 /* ============ 6. RESPONSIVE ============ */
 @media (max-width: 400px) {
-    .actions { flex-direction: column; }
-    .card { width: 180px; height: 270px; font-size: 2.8rem; }
-    .deck-grid { grid-template-columns: 1fr; }
+    .status-message { font-size: 16px; }
+}
+
+/* Layar pendek: rapatkan jarak antarbagian */
+@media (max-height: 700px) {
+    .app-container { padding-top: 14px; }
+    .app-header { margin-bottom: 14px; }
+    .status-panel { padding: 12px 16px; }
+    .card { font-size: 40px; }
 }

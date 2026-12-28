@@ -339,7 +339,8 @@ function render() {
 
 // Label tombol pengaturan mengikuti status panel (buka/tutup)
 function setPanelLabel(open) {
-    DOM.btnToggleSettings.textContent = open ? '✕ Tutup Pengaturan' : '⚙️ Atur Deck Custom';
+    DOM.btnToggleSettings.setAttribute('aria-label', open ? 'Tutup pengaturan' : 'Atur deck custom');
+    DOM.btnToggleSettings.setAttribute('aria-expanded', String(open));
     DOM.btnToggleSettings.classList.toggle('is-active', open);
 }
 
