@@ -23,6 +23,7 @@
     <script src="js/dice.js" defer></script>
     <script src="js/players.js" defer></script>
     <script src="js/score.js" defer></script>
+    <script src="js/turn.js" defer></script>
     <script src="js/nav.js" defer></script>
 </head>
 <body>
@@ -70,6 +71,19 @@
                 <span class="menu-text">
                     <span class="menu-name">Catat Skor</span>
                     <span class="menu-desc">Poin tiap ronde dan totalnya</span>
+                </span>
+                <svg class="menu-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7l-7 7"/></svg>
+            </button>
+            <button type="button" class="menu-item" data-open="duluan">
+                <svg class="menu-icon" viewBox="0 0 64 64" aria-hidden="true">
+                    <circle class="fill-brand" cx="32" cy="32" r="23"/>
+                    <path class="fill-safe" d="M32 32V9A23 23 0 0 1 51.9 43.5z"/>
+                    <path class="fill-danger" d="M32 32L51.9 43.5A23 23 0 0 1 12.1 43.5z"/>
+                    <path class="fill-ink" d="M25 3h14l-7 13z"/>
+                </svg>
+                <span class="menu-text">
+                    <span class="menu-name">Siapa Duluan</span>
+                    <span class="menu-desc">Undi pemain atau bagi tim</span>
                 </span>
                 <svg class="menu-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7l-7 7"/></svg>
             </button>
@@ -284,6 +298,52 @@
         <section class="history-panel" id="score-history">
             <h2>Riwayat (ketuk nomor ronde untuk mengubah)</h2>
             <div class="table-scroll"><table id="score-table"></table></div>
+        </section>
+    </section>
+
+    <!-- Siapa Duluan & Bagi Tim -->
+    <section class="view" data-view="duluan" hidden>
+        <header class="app-header">
+            <button type="button" class="btn-icon btn-back" aria-label="Kembali ke menu">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 12H5M11 5.5L4.5 12L11 18.5"/>
+                </svg>
+            </button>
+            <h1 tabindex="-1"><span class="title-mark">Siapa Duluan</span></h1>
+            <button type="button" id="btn-turn-players" class="btn-icon" aria-controls="turn-panel">
+                <svg class="icon-players" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="9" cy="8" r="4"/>
+                    <path d="M2 20.5c0-4 3-6.5 7-6.5s7 2.5 7 6.5zM16 4.4a4 4 0 0 1 0 7.2M19 14.8c1.9 1 3 3 3 5.7"/>
+                </svg>
+                <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+        </header>
+
+        <section class="deck-builder players-panel" id="turn-panel">
+            <h2>Pemain</h2>
+            <p class="deck-hint">Daftar ini sama dengan di Catat Skor. Menghapus pemain juga menghapus skornya.</p>
+            <div data-players-editor></div>
+        </section>
+
+        <section id="turn-board">
+            <div class="segmented" id="turn-mode" role="group" aria-label="Jenis undian">
+                <button type="button" data-mode="first">Main duluan</button>
+                <button type="button" data-mode="teams">Bagi tim</button>
+            </div>
+            <div class="team-setup" id="team-setup" hidden>
+                <span class="stat-label" id="team-count-label">Jumlah tim</span>
+                <div class="segmented" id="team-counts" role="group" aria-labelledby="team-count-label">
+                    <button type="button" data-teams="2" aria-label="2 tim">2</button>
+                    <button type="button" data-teams="3" aria-label="3 tim">3</button>
+                    <button type="button" data-teams="4" aria-label="4 tim">4</button>
+                </div>
+            </div>
+            <!-- Hasil dibuat oleh js/turn.js dan dibacakan lewat #turn-status -->
+            <div class="turn-stage" id="turn-stage"></div>
+            <span class="sr-only" id="turn-status" role="status" aria-live="polite"></span>
+            <div class="actions">
+                <button type="button" id="btn-pick" class="btn-primary"></button>
+            </div>
         </section>
     </section>
 </div>
