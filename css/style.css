@@ -704,7 +704,8 @@ button:focus-visible,
     padding: 8px 16px;
 }
 
-#dice-total {
+#dice-total,
+#coin-side {
     min-width: 1.3em;
     font-family: 'Fredoka', 'Segoe UI', system-ui, sans-serif;
     font-size: 44px;
@@ -712,6 +713,69 @@ button:focus-visible,
     line-height: 1.15;
     text-align: center;
 }
+
+/* Lempar Koin: dua sisi saling membelakangi, diputar lewat --to */
+.coin-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: clamp(270px, 44vh, 380px);
+    margin: 10px auto;
+    cursor: pointer;
+}
+
+.coin {
+    --from: 0deg;
+    --to: 0deg;
+    position: relative;
+    width: 180px;
+    height: 180px;
+    transform: perspective(800px) rotateX(var(--to));
+    transform-style: preserve-3d;
+}
+
+.coin-face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--brand);
+    border: 3px solid var(--ink);
+    border-radius: 50%;
+    box-shadow: 4px 4px 0 var(--ink);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    font-family: 'Fredoka', 'Segoe UI', system-ui, sans-serif;
+    font-size: 58px;
+    font-weight: 700;
+}
+
+/* Lingkar dalam koin */
+.coin-face::before {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border: var(--outline) solid var(--ink);
+    border-radius: 50%;
+}
+
+.coin-back { transform: rotateX(180deg); }
+
+.coin-back svg {
+    width: 72%;
+    height: 72%;
+    fill: var(--surface);
+    stroke: var(--ink);
+    stroke-width: 2.4;
+}
+.coin-back circle { fill: var(--special); }
+
+.coin-unknown { display: none; font-size: 80px; }
+.coin.empty .coin-unknown { display: inline; }
+.coin.empty .coin-number { display: none; }
+.coin.empty .coin-front { background: var(--surface); border-style: dashed; box-shadow: none; }
+.coin.empty .coin-front::before { display: none; }
 
 /* Isian teks (nama pemain, poin) */
 .text-input {
@@ -1051,6 +1115,20 @@ button.is-asking { background: var(--danger); color: #fff; }
 .die.rolling { animation: rollDie 0.5s ease-out; }
 .die.rolling:nth-child(even) { animation-direction: reverse; }
 
+/* Koin terlempar ke atas sambil berputar, lalu mendarat di sisi hasil */
+@keyframes flipCoin {
+    0% {
+        transform: perspective(800px) translateY(0) rotateX(var(--from));
+        animation-timing-function: cubic-bezier(0.3, 0.6, 0.6, 1);
+    }
+    50% {
+        transform: perspective(800px) translateY(-60px) rotateX(calc((var(--from) + var(--to)) / 2));
+        animation-timing-function: cubic-bezier(0.4, 0, 0.7, 0.6);
+    }
+    100% { transform: perspective(800px) translateY(0) rotateX(var(--to)); }
+}
+.coin.rolling { animation: flipCoin 0.9s; }
+
 /* Pengganti guling saat gerak dikurangi: cukup memudar masuk */
 @keyframes fadeDie {
     from { opacity: 0.2; }
@@ -1067,6 +1145,9 @@ button.is-asking { background: var(--danger); color: #fff; }
     .app-container.shake { animation: none; }      /* goyangan POP! */
     .chip-in { animation: none; }                  /* kemunculan chip & hasil undian */
     .die.rolling { animation: fadeDie 0.3s ease; } /* tanpa guling, tetap terlihat ada lemparan baru */
+    /* Pudar per sisi: opacity pada .coin meratakan 3D dan memperlihatkan sisi yang salah */
+    .coin.rolling { animation: none; }
+    .coin.rolling .coin-face { animation: fadeDie 0.3s ease; }
     /* .card.animate-flip TIDAK dimatikan — umpan balik esensial */
 }
 

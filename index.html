@@ -21,6 +21,7 @@
     <!-- Script di-load dengan 'defer' agar DOM selesai dirender lebih dulu -->
     <script src="js/app.js" defer></script>
     <script src="js/dice.js" defer></script>
+    <script src="js/coin.js" defer></script>
     <script src="js/players.js" defer></script>
     <script src="js/score.js" defer></script>
     <script src="js/turn.js" defer></script>
@@ -69,6 +70,18 @@
                 <span class="menu-text">
                     <span class="menu-name">Lempar Dadu</span>
                     <span class="menu-desc">1 sampai 6 dadu dan totalnya</span>
+                </span>
+                <svg class="menu-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7l-7 7"/></svg>
+            </button>
+            <button type="button" class="menu-item" data-open="koin">
+                <svg class="menu-icon" viewBox="0 0 64 64" aria-hidden="true">
+                    <circle class="fill-safe" cx="41" cy="23" r="18"/>
+                    <circle class="fill-brand" cx="25" cy="38" r="21"/>
+                    <path class="fill-ink" d="M25 25.5l3.7 7.9l8.6 1.1l-6.3 5.9l1.6 8.6L25 44.8l-7.6 4.2l1.6-8.6l-6.3-5.9l8.6-1.1z"/>
+                </svg>
+                <span class="menu-text">
+                    <span class="menu-name">Lempar Koin</span>
+                    <span class="menu-desc">Angka atau gambar</span>
                 </span>
                 <svg class="menu-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7l-7 7"/></svg>
             </button>
@@ -268,6 +281,38 @@
 
         <div class="actions">
             <button type="button" id="btn-roll" class="btn-primary">Lempar Dadu</button>
+        </div>
+    </section>
+
+    <!-- Lempar Koin -->
+    <section class="view" data-view="koin" hidden>
+        <header class="app-header">
+            <button type="button" class="btn-icon btn-back" aria-label="Kembali ke menu">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 12H5M11 5.5L4.5 12L11 18.5"/>
+                </svg>
+            </button>
+            <h1 tabindex="-1"><span class="title-mark">Lempar Koin</span></h1>
+        </header>
+
+        <!-- Sisi koin diatur oleh js/coin.js; hasilnya dibacakan lewat #coin-result -->
+        <div class="coin-stage" id="coin-stage" aria-hidden="true">
+            <div class="coin empty" id="coin">
+                <div class="coin-face coin-front"><span class="coin-number">500</span><span class="coin-unknown">?</span></div>
+                <div class="coin-face coin-back">
+                    <svg viewBox="0 0 100 100"><ellipse cx="50" cy="30" rx="10.5" ry="15" transform="rotate(0 50 50)"/><ellipse cx="50" cy="30" rx="10.5" ry="15" transform="rotate(72 50 50)"/><ellipse cx="50" cy="30" rx="10.5" ry="15" transform="rotate(144 50 50)"/><ellipse cx="50" cy="30" rx="10.5" ry="15" transform="rotate(216 50 50)"/><ellipse cx="50" cy="30" rx="10.5" ry="15" transform="rotate(288 50 50)"/><circle cx="50" cy="50" r="7"/></svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="status-panel dice-total">
+            <span class="stat-label">Hasil</span>
+            <span id="coin-side">—</span>
+            <span class="sr-only" id="coin-result" role="status" aria-live="polite"></span>
+        </div>
+
+        <div class="actions">
+            <button type="button" id="btn-flip" class="btn-primary">Lempar Koin</button>
         </div>
     </section>
 
