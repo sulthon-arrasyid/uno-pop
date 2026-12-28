@@ -522,6 +522,7 @@ button:focus-visible,
 .btn-mute.is-muted .speaker { fill: var(--disabled); }
 .btn-mute.is-muted .waves { display: none; }
 .btn-mute.is-muted .mute-cross { display: block; }
+.actions .btn-mute { flex-basis: 52px; height: auto; }   /* setinggi tombol di sebelahnya */
 
 /* Riwayat */
 .history-panel h2 {

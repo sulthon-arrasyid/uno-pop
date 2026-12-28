@@ -16,8 +16,8 @@ Teman main board game berbasis web — simulasi kartu **UNO Pop Deck**, lempar d
 - **Timer Giliran** — hitung mundur 15 detik sampai 2 menit, atau waktu custom 5 detik sampai 59:59, dengan bunyi dan getaran; tetap berjalan saat membuka alat lain
 - **Animasi Flip 3D** — setiap penarikan kartu menampilkan animasi balik kartu tiga dimensi yang mulus
 - **Efek Besar (Big Moments)** — konfeti kanvas saat menarik UNO!, guncangan layar saat menarik POP!
-- **Efek Suara (SFX)** — suara khusus untuk setiap jenis kartu: tarik biasa, POP!, dan UNO!; juga untuk lemparan satu dadu, beberapa dadu, dan koin
-- **Bisukan Suara** — ikon speaker di menu, Lempar Dadu, Lempar Koin, dan Timer Giliran mematikan semua suara aplikasi; getaran tetap jalan
+- **Efek Suara (SFX)** — suara khusus untuk setiap jenis kartu: tarik biasa, POP!, dan UNO!; juga untuk lemparan satu dadu, beberapa dadu, dan koin, serta kocokan saat nama diundi di Siapa Duluan
+- **Bisukan Suara** — ikon speaker di menu, Lempar Dadu, Lempar Koin, Siapa Duluan, dan Timer Giliran mematikan semua suara aplikasi; getaran tetap jalan
 - **Haptic Feedback** — getaran singkat melalui `navigator.vibrate` pada perangkat yang mendukung
 - **Deck Builder Kustom** — atur jumlah kartu +1/+2/+3 (aman), POP! +1/+2, dan UNO! sesuai keinginan
 - **Riwayat Penarikan** — chip berwarna mencatat semua kartu yang telah ditarik dalam sesi ini
@@ -73,7 +73,7 @@ Pilih alat di menu pembuka. Tombol panah di kiri atas (atau tombol kembali di po
 ## 🏗️ Teknologi
 
 - **100% Vanilla** — HTML5 semantik, CSS3 murni (custom properties, `@keyframes`, Grid, Flexbox), Vanilla JavaScript (ES6+)
-- **PWA** — Service Worker cache-first (`unopop-cache-v21`), `manifest.json` dengan `display: standalone`
+- **PWA** — Service Worker cache-first (`unopop-cache-v23`), `manifest.json` dengan `display: standalone`
 - **Tanpa Dependensi Runtime** — semua aset (font, audio, ikon) di-host lokal dan di-precache; tidak ada CDN
 - **State Management** — satu objek `state` sebagai sumber kebenaran tunggal, di-persist ke `localStorage`
 
@@ -106,6 +106,7 @@ uno-pop/
     │   ├── dice-one.mpeg   # SFX lempar satu dadu
     │   ├── draw.mpeg       # SFX penarikan kartu aman
     │   ├── pop.mpeg        # SFX kartu POP!
+    │   ├── shuffle.mpeg    # SFX kocokan nama di Siapa Duluan
     │   └── uno.mpeg        # SFX kartu UNO!
     └── fonts/
         ├── fredoka-600.woff2   # Font display (judul, label kartu)
@@ -114,7 +115,7 @@ uno-pop/
         └── nunito-700.woff2
 ```
 
-Sumber suara dadu dan koin (semuanya berlisensi [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)): dadu dari *Casino Audio* karya [Kenney](https://kenney.nl); koin mendarat dari *SFX Kit* karya [Wyzowl](https://github.com/wyzowl/sfx-kit), dengan denting lemparan yang dibuat sendiri.
+Sumber suara dadu, koin, dan kocokan (semuanya berlisensi [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)): dadu dan kocokan kartu dari *Casino Audio* karya [Kenney](https://kenney.nl); koin mendarat dari *SFX Kit* karya [Wyzowl](https://github.com/wyzowl/sfx-kit), dengan denting lemparan yang dibuat sendiri.
 
 ---
 
