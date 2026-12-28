@@ -56,10 +56,11 @@ Pilih alat di menu pembuka. Tombol panah di kiri atas (atau tombol kembali di po
 1. Masukkan nama pemain. Klik **ikon pemain** di kanan atas untuk mengubahnya nanti, atau untuk memilih skor tertinggi atau terendah yang menang
 2. Klik **Tambah Ronde**, isi poin tiap pemain (tombol **±** untuk poin minus), lalu klik **Simpan**
 3. Ketuk nomor ronde di riwayat untuk mengubah atau menghapusnya. **Skor Baru** menghapus semua skor, nama pemain tetap ada
+4. Untuk mengganti semua pemain, buka **ikon pemain** lalu ketuk **Hapus Semua Nama** dua kali. Skornya ikut terhapus
 
 ### Siapa Duluan
 
-1. Masukkan nama pemain, atau pakai daftar yang sudah ada dari Catat Skor
+1. Masukkan nama pemain, atau pakai daftar yang sudah ada dari Catat Skor. **Hapus Semua Nama** di ikon pemain mengosongkan daftar di kedua alat
 2. Pilih **Main duluan** lalu klik **Pilih Pemain**, atau pilih **Bagi tim**, tentukan jumlah tim, lalu klik **Bagi Tim**
 
 ### Timer Giliran
@@ -72,7 +73,7 @@ Pilih alat di menu pembuka. Tombol panah di kiri atas (atau tombol kembali di po
 ## 🏗️ Teknologi
 
 - **100% Vanilla** — HTML5 semantik, CSS3 murni (custom properties, `@keyframes`, Grid, Flexbox), Vanilla JavaScript (ES6+)
-- **PWA** — Service Worker cache-first (`unopop-cache-v20`), `manifest.json` dengan `display: standalone`
+- **PWA** — Service Worker cache-first (`unopop-cache-v21`), `manifest.json` dengan `display: standalone`
 - **Tanpa Dependensi Runtime** — semua aset (font, audio, ikon) di-host lokal dan di-precache; tidak ada CDN
 - **State Management** — satu objek `state` sebagai sumber kebenaran tunggal, di-persist ke `localStorage`
 
