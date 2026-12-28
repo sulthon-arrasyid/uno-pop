@@ -18,6 +18,19 @@ function playAudioSafe(audioElement) {
 // ==========================================
 const STORAGE_KEY = 'unoPopSaveData';
 
+// Daftar kartu yang sah — dipakai untuk membuat deck dan memeriksa data simpanan
+const CARDS = {
+    plus0: { type: 'safe', value: 0, label: '+0', color: 'green' },
+    plus1: { type: 'safe', value: 1, label: '+1', color: 'green' },
+    plus2: { type: 'safe', value: 2, label: '+2', color: 'green' },
+    plus3: { type: 'safe', value: 3, label: '+3', color: 'green' },
+    pop1: { type: 'pop', value: 1, label: 'POP! +1', color: 'red' },
+    pop2: { type: 'pop', value: 2, label: 'POP! +2', color: 'red' },
+    uno: { type: 'uno', value: 0, label: 'UNO!', color: 'gold' }
+};
+
+const STATUS_TYPES = ['ready', 'safe', 'danger', 'warning'];
+
 const state = {
     deck: [],
     drawnCards: [],
@@ -116,13 +129,45 @@ function saveState() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
 
+function isValidCard(card) {
+    return !!card && Object.values(CARDS).some(known =>
+        Object.keys(known).every(key => card[key] === known[key])
+    );
+}
+
+// Data simpanan hanya sah jika permainan benar-benar bisa dilanjutkan
+function isValidSave(data) {
+    return !!data
+        && Array.isArray(data.deck) && data.deck.every(isValidCard)
+        && Array.isArray(data.drawnCards) && data.drawnCards.every(isValidCard)
+        && Number.isInteger(data.accumulation) && data.accumulation >= 0
+        && (data.drawnCards.length === 0 ? data.activeCard === null : isValidCard(data.activeCard))
+        && typeof data.isGameOver === 'boolean'
+        && (data.isGameOver || data.deck.length > 0)
+        && typeof data.statusText === 'string'
+        && STATUS_TYPES.includes(data.statusType);
+}
+
+// Mengembalikan false jika tidak ada simpanan atau isinya rusak, agar game baru dimulai
 function loadState() {
     const savedData = localStorage.getItem(STORAGE_KEY);
-    if (savedData) {
-        Object.assign(state, JSON.parse(savedData));
-        return true;
+    if (!savedData) return false;
+
+    let data;
+    try {
+        data = JSON.parse(savedData);
+    } catch (error) {
+        console.warn('Data simpanan rusak, memulai game baru.', error);
+        return false;
     }
-    return false;
+
+    if (!isValidSave(data)) {
+        console.warn('Data simpanan tidak valid, memulai game baru.');
+        return false;
+    }
+
+    Object.assign(state, data);
+    return true;
 }
 
 // ==========================================
@@ -139,14 +184,14 @@ function buildCustomDeck() {
     const newDeck = [];
     
     // Minimal 1 kartu +0 sebagai standar aman
-    newDeck.push({ type: 'safe', value: 0, label: '+0', color: 'green' });
+    newDeck.push(CARDS.plus0);
     
-    for(let i=0; i<qtyPlus1; i++) newDeck.push({ type: 'safe', value: 1, label: '+1', color: 'green' });
-    for(let i=0; i<qtyPlus2; i++) newDeck.push({ type: 'safe', value: 2, label: '+2', color: 'green' });
-    for(let i=0; i<qtyPlus3; i++) newDeck.push({ type: 'safe', value: 3, label: '+3', color: 'green' });
-    for(let i=0; i<qtyPop1; i++) newDeck.push({ type: 'pop', value: 1, label: 'POP! +1', color: 'red' });
-    for(let i=0; i<qtyPop2; i++) newDeck.push({ type: 'pop', value: 2, label: 'POP! +2', color: 'red' });
-    for(let i=0; i<qtyUno; i++) newDeck.push({ type: 'uno', value: 0, label: 'UNO!', color: 'gold' });
+    for(let i=0; i<qtyPlus1; i++) newDeck.push(CARDS.plus1);
+    for(let i=0; i<qtyPlus2; i++) newDeck.push(CARDS.plus2);
+    for(let i=0; i<qtyPlus3; i++) newDeck.push(CARDS.plus3);
+    for(let i=0; i<qtyPop1; i++) newDeck.push(CARDS.pop1);
+    for(let i=0; i<qtyPop2; i++) newDeck.push(CARDS.pop2);
+    for(let i=0; i<qtyUno; i++) newDeck.push(CARDS.uno);
 
     return newDeck;
 }

@@ -104,7 +104,7 @@ A single-player web app (PWA) that simulates drawing from a configurable "UNO Po
 - DOM references cached once in the `DOM` object at startup.
 ## Error Handling
 - Pragmatic/defensive rather than exhaustive:
-- No try/catch around `JSON.parse(loadState)` (a corrupted save could throw — see CONCERNS.md).
+- `loadState()` validates the save (`isValidSave`); a corrupted or invalid one is ignored and a fresh game starts.
 - No user-facing error UI.
 ## Comments & Documentation
 - Numbered banner comments structure `js/app.js`.
