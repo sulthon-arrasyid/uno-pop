@@ -24,7 +24,7 @@ Simulasi kartu **UNO Pop** berbasis web — tarik kartu satu per satu dan lihat 
 
 ## 🎮 Cara Bermain
 
-1. Klik **Ambil Kartu** untuk menarik kartu dari tumpukan
+1. Klik **Ambil Kartu** atau ketuk kartunya untuk menarik kartu dari tumpukan
 2. Kartu **aman** (+0/+1/+2/+3) menambah **Total Akumulasi** sesuai nilainya — ronde berlanjut; jika tumpukan habis, ronde selesai
 3. Kartu **POP!** (+1/+2) mengakhiri ronde — ambil kartu sebanyak total akumulasi ditambah nilai kartu POP! (contoh: akumulasi 4 lalu POP! +2 = ambil 6 kartu)
 4. Kartu **UNO!** mengakhiri ronde dengan konfeti — buang kartu hingga sisa 1
@@ -36,7 +36,7 @@ Simulasi kartu **UNO Pop** berbasis web — tarik kartu satu per satu dan lihat 
 ## 🏗️ Teknologi
 
 - **100% Vanilla** — HTML5 semantik, CSS3 murni (custom properties, `@keyframes`, Grid, Flexbox), Vanilla JavaScript (ES6+)
-- **PWA** — Service Worker cache-first (`unopop-cache-v9`), `manifest.json` dengan `display: standalone`
+- **PWA** — Service Worker cache-first (`unopop-cache-v10`), `manifest.json` dengan `display: standalone`
 - **Tanpa Dependensi Runtime** — semua aset (font, audio, ikon) di-host lokal dan di-precache; tidak ada CDN
 - **State Management** — satu objek `state` sebagai sumber kebenaran tunggal, di-persist ke `localStorage`
 

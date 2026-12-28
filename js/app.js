@@ -95,15 +95,19 @@ function fireConfetti() {
     const start = performance.now();
     const DURATION = 1600;
     let raf;
+    let last = start;
 
     function frame(now) {
         const t = now - start;
+        // Langkah relatif terhadap 60fps agar kecepatan sama di layar 90/120Hz
+        const dt = Math.min(3, Math.max(0, (now - last) / (1000 / 60)));
+        last = now;
         ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
         parts.forEach(p => {
-            p.vy += 0.35;      // gravitasi
-            p.x += p.vx;
-            p.y += p.vy;
-            p.r += p.vr;
+            p.vy += 0.35 * dt;      // gravitasi
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.r += p.vr * dt;
             ctx.save();
             ctx.translate(p.x, p.y);
             ctx.rotate(p.r);
@@ -125,8 +129,13 @@ function fireConfetti() {
 // ==========================================
 // 3. Sistem LocalStorage
 // ==========================================
+// Penyimpanan bisa diblokir browser atau penuh — permainan harus tetap berjalan
 function saveState() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (error) {
+        console.warn('Permainan tidak bisa disimpan, lanjut tanpa simpanan.', error);
+    }
 }
 
 function isValidCard(card) {
@@ -150,14 +159,13 @@ function isValidSave(data) {
 
 // Mengembalikan false jika tidak ada simpanan atau isinya rusak, agar game baru dimulai
 function loadState() {
-    const savedData = localStorage.getItem(STORAGE_KEY);
-    if (!savedData) return false;
-
     let data;
     try {
+        const savedData = localStorage.getItem(STORAGE_KEY);
+        if (!savedData) return false;
         data = JSON.parse(savedData);
     } catch (error) {
-        console.warn('Data simpanan rusak, memulai game baru.', error);
+        console.warn('Data simpanan rusak atau tidak bisa dibaca, memulai game baru.', error);
         return false;
     }
 
@@ -173,13 +181,24 @@ function loadState() {
 // ==========================================
 // 4. Logika Pembuatan Deck Custom
 // ==========================================
+// Angka yang diketik langsung bisa di luar batas input, jadi batasi ke [0, max]
+function clampQty(input, value) {
+    const max = parseInt(input.max, 10) || 30;
+    return Math.min(max, Math.max(0, parseInt(value, 10) || 0));
+}
+
+function readQty(id) {
+    const input = document.getElementById(id);
+    return clampQty(input, input.value);
+}
+
 function buildCustomDeck() {
-    const qtyPlus1 = parseInt(document.getElementById('input-plus1').value) || 0;
-    const qtyPlus2 = parseInt(document.getElementById('input-plus2').value) || 0;
-    const qtyPlus3 = parseInt(document.getElementById('input-plus3').value) || 0;
-    const qtyPop1 = parseInt(document.getElementById('input-pop1').value) || 0;
-    const qtyPop2 = parseInt(document.getElementById('input-pop2').value) || 0;
-    const qtyUno = parseInt(document.getElementById('input-uno').value) || 0;
+    const qtyPlus1 = readQty('input-plus1');
+    const qtyPlus2 = readQty('input-plus2');
+    const qtyPlus3 = readQty('input-plus3');
+    const qtyPop1 = readQty('input-pop1');
+    const qtyPop2 = readQty('input-pop2');
+    const qtyUno = readQty('input-uno');
 
     const newDeck = [];
     
@@ -196,7 +215,7 @@ function buildCustomDeck() {
     return newDeck;
 }
 
-// Isi ulang input dari kartu dalam permainan tersimpan, agar Reset memakai deck yang sama
+// Samakan input dengan kartu dalam ronde berjalan (setelah refresh, simpan, atau batal mengatur)
 function restoreDeckInputs() {
     const cards = [...state.deck, ...state.drawnCards];
     ['plus1', 'plus2', 'plus3', 'pop1', 'pop2', 'uno'].forEach(key => {
@@ -217,23 +236,25 @@ function shuffleArray(array) {
 // ==========================================
 // 5. Logika Utama Permainan
 // ==========================================
-function initGame(forceReset = false) {
-    // Jika tidak dipaksa reset dan memori ada, muat ulang
-    if (!forceReset && loadState()) {
+function initGame() {
+    // Lanjutkan permainan tersimpan jika ada, selain itu mulai dengan deck dari pengaturan
+    if (loadState()) {
         restoreDeckInputs();
         render();
         return;
     }
+    startRound(buildCustomDeck());
+}
 
-    // Jika force reset, mulai dari awal dengan settingan deck baru
-    state.deck = shuffleArray(buildCustomDeck());
+function startRound(cards) {
+    state.deck = shuffleArray(cards);
     state.drawnCards = [];
     state.accumulation = 0;
     state.activeCard = null;
     state.isGameOver = false;
     state.statusText = 'Siap bermain';
     state.statusType = 'ready';
-    
+
     saveState();
     render();
 }
@@ -344,17 +365,25 @@ function setPanelLabel(open) {
     DOM.btnToggleSettings.classList.toggle('is-active', open);
 }
 
-// Tombol Panel Setting — buka/tutup via class (bukan inline display)
-DOM.btnToggleSettings.addEventListener('click', () => {
-    const open = DOM.deckBuilderPanel.classList.toggle('is-open');
+// Buka/tutup panel via class (bukan inline display)
+function setPanelOpen(open) {
+    DOM.deckBuilderPanel.classList.toggle('is-open', open);
+    DOM.deckBuilderPanel.inert = !open; // panel tertutup tidak boleh menerima fokus keyboard
     setPanelLabel(open);
+}
+
+// Tombol Panel Setting — menutup tanpa menyimpan membatalkan perubahan
+DOM.btnToggleSettings.addEventListener('click', () => {
+    const open = !DOM.deckBuilderPanel.classList.contains('is-open');
+    if (!open) restoreDeckInputs();
+    setPanelOpen(open);
 });
 
 // Tombol Simpan Setting Deck
 DOM.btnSaveDeck.addEventListener('click', () => {
-    initGame(true); // Param `true` akan memaksa game reset
-    DOM.deckBuilderPanel.classList.remove('is-open');
-    setPanelLabel(false);
+    startRound(buildCustomDeck());
+    restoreDeckInputs(); // tampilkan jumlah yang benar-benar dipakai
+    setPanelOpen(false);
 });
 
 // Tombol stepper +/- (delegasi) — ubah nilai input yang sama dengan clamp [0, max]
@@ -364,16 +393,17 @@ DOM.deckBuilderPanel.addEventListener('click', (e) => {
     const input = document.getElementById(btn.dataset.target);
     if (!input) return;
     const step = parseInt(btn.dataset.step, 10) || 0;
-    const max = parseInt(input.max, 10) || 30;
-    const current = parseInt(input.value, 10) || 0;
-    input.value = Math.min(max, Math.max(0, current + step));
+    input.value = clampQty(input, readQty(input.id) + step);
 });
 
 // Tombol Main & Reset
 DOM.btnDraw.addEventListener('click', drawCard);
-DOM.btnReset.addEventListener('click', () => initGame(true));
+DOM.activeCard.addEventListener('click', drawCard);
+// Reset mengocok ulang kartu ronde ini; pengaturan yang belum disimpan tidak ikut terpakai
+DOM.btnReset.addEventListener('click', () => startRound([...state.deck, ...state.drawnCards]));
 
 // Mulai Game
+DOM.deckBuilderPanel.inert = true;
 initGame();
 
 // Registrasi PWA (Abaikan pesan error jika sw.js belum ada di lokal)
