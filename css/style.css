@@ -572,6 +572,8 @@ button:focus-visible,
 .fill-danger { fill: var(--danger); }
 .fill-brand { fill: var(--brand); }
 .fill-ink { fill: var(--ink); }
+.menu-icon circle:not(.fill-ink circle),
+.menu-icon path:not(.icon-mark, .fill-ink) { stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
 .icon-mark { fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; }
 
 .menu-text {
@@ -830,6 +832,85 @@ button.is-asking { background: var(--danger); color: #fff; }
     box-shadow: none;
 }
 
+/* Siapa Duluan & Bagi Tim */
+.team-setup { margin-top: 14px; }
+
+.turn-stage {
+    display: grid;
+    gap: 14px;
+    align-items: stretch;
+    min-height: 220px;
+    margin: 20px 0;
+}
+
+.turn-stage.teams:not(.is-missing):has(.team) { grid-template-columns: 1fr 1fr; }
+
+.turn-name,
+.turn-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    text-align: center;
+    font-family: 'Fredoka', 'Segoe UI', system-ui, sans-serif;
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+    border: 3px solid var(--ink);
+    border-radius: 18px;
+}
+
+.turn-name {
+    flex-direction: column;
+    background: var(--safe);
+    color: #fff;
+    box-shadow: 6px 6px 0 var(--ink);
+}
+
+.turn-name.is-spinning { background: var(--surface); color: var(--ink); }
+
+.turn-name:not(.is-spinning)::after {
+    content: "main duluan!";
+    font-family: 'Nunito', 'Segoe UI', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+.turn-empty { background: var(--surface); border-style: dashed; font-size: 64px; }
+.is-missing .turn-empty { font-family: inherit; font-size: 18px; }
+
+.team {
+    overflow: hidden;
+    background: var(--surface);
+    border: var(--outline) solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.team-title {
+    padding: 6px 12px;
+    font-family: 'Fredoka', 'Segoe UI', system-ui, sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    border-bottom: var(--outline) solid var(--ink);
+}
+
+.team-1 .team-title { background: var(--safe); color: #fff; }
+.team-2 .team-title { background: var(--danger); color: #fff; }
+.team-3 .team-title { background: var(--brand); }
+.team-4 .team-title { background: var(--ink); color: #fff; }
+
+.team-member {
+    padding: 6px 12px;
+    font-size: 17px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.team-member + .team-member { border-top: 1px solid var(--line); }
+
 /* Hanya untuk pembaca layar */
 .sr-only {
     position: absolute;
@@ -890,7 +971,7 @@ button.is-asking { background: var(--danger); color: #fff; }
     from { opacity: 0; transform: scale(0.6) translateY(6px); }
     to { opacity: 1; transform: none; }
 }
-.history-item.chip-in { animation: chipIn var(--dur) var(--ease); }
+.chip-in { animation: chipIn var(--dur) var(--ease); }
 
 /* Dadu berguling, lalu mendarat */
 @keyframes rollDie {
@@ -916,7 +997,7 @@ button.is-asking { background: var(--danger); color: #fff; }
     .card.empty { animation: none; }              /* pulse idle */
     .deck-builder { transition: none; }            /* panel slide */
     .app-container.shake { animation: none; }      /* goyangan POP! */
-    .history-item.chip-in { animation: none; }     /* kemunculan chip */
+    .chip-in { animation: none; }                  /* kemunculan chip & hasil undian */
     .die.rolling { animation: fadeDie 0.3s ease; } /* tanpa guling, tetap terlihat ada lemparan baru */
     /* .card.animate-flip TIDAK dimatikan — umpan balik esensial */
 }

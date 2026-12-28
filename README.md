@@ -8,9 +8,10 @@ Simulasi kartu **UNO Pop** berbasis web — tarik kartu satu per satu dan lihat 
 
 ## ✨ Fitur Utama
 
-- **Menu Pembuka** — pilih **UNO Pop Deck**, **Lempar Dadu**, atau **Catat Skor** saat aplikasi dibuka; ronde UNO Pop yang sedang berjalan tetap tersimpan saat berpindah alat
+- **Menu Pembuka** — pilih **UNO Pop Deck**, **Lempar Dadu**, **Catat Skor**, atau **Siapa Duluan** saat aplikasi dibuka; ronde UNO Pop yang sedang berjalan tetap tersimpan saat berpindah alat
 - **Lempar Dadu** — 1 sampai 6 dadu bersisi enam, menampilkan tiap dadu dan totalnya
 - **Catat Skor** — catat poin tiap ronde untuk maksimal 12 pemain, lengkap dengan total, riwayat yang bisa diubah, dan pilihan skor tertinggi atau terendah yang menang
+- **Siapa Duluan** — pilih pemain pertama secara acak, atau bagi pemain ke 2 sampai 4 tim; memakai daftar pemain yang sama dengan Catat Skor
 - **Animasi Flip 3D** — setiap penarikan kartu menampilkan animasi balik kartu tiga dimensi yang mulus
 - **Efek Besar (Big Moments)** — konfeti kanvas saat menarik UNO!, guncangan layar saat menarik POP!
 - **Efek Suara (SFX)** — suara khusus untuk setiap jenis kartu: tarik biasa, POP!, dan UNO!
@@ -49,12 +50,17 @@ Pilih alat di menu pembuka. Tombol panah di kiri atas (atau tombol kembali di po
 2. Klik **Tambah Ronde**, isi poin tiap pemain (tombol **±** untuk poin minus), lalu klik **Simpan**
 3. Ketuk nomor ronde di riwayat untuk mengubah atau menghapusnya. **Skor Baru** menghapus semua skor, nama pemain tetap ada
 
+### Siapa Duluan
+
+1. Masukkan nama pemain, atau pakai daftar yang sudah ada dari Catat Skor
+2. Pilih **Main duluan** lalu klik **Pilih Pemain**, atau pilih **Bagi tim**, tentukan jumlah tim, lalu klik **Bagi Tim**
+
 ---
 
 ## 🏗️ Teknologi
 
 - **100% Vanilla** — HTML5 semantik, CSS3 murni (custom properties, `@keyframes`, Grid, Flexbox), Vanilla JavaScript (ES6+)
-- **PWA** — Service Worker cache-first (`unopop-cache-v13`), `manifest.json` dengan `display: standalone`
+- **PWA** — Service Worker cache-first (`unopop-cache-v14`), `manifest.json` dengan `display: standalone`
 - **Tanpa Dependensi Runtime** — semua aset (font, audio, ikon) di-host lokal dan di-precache; tidak ada CDN
 - **State Management** — satu objek `state` sebagai sumber kebenaran tunggal, di-persist ke `localStorage`
 
@@ -74,7 +80,8 @@ uno-pop/
 │   ├── dice.js             # Lempar Dadu
 │   ├── nav.js              # Menu pembuka dan perpindahan layar
 │   ├── players.js          # Daftar pemain bersama
-│   └── score.js            # Catat Skor
+│   ├── score.js            # Catat Skor
+│   └── turn.js             # Siapa Duluan dan bagi tim
 └── assets/
     ├── icon.svg            # Ikon aplikasi vektor (512×512)
     ├── apple-touch-icon.png # Ikon layar utama iPhone (180×180)
