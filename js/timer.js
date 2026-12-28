@@ -5,8 +5,14 @@
     const TIMER_KEY = 'unoPopTimer';
     const DURATIONS = [15, 30, 60, 90, 120];
     const WARN_SECONDS = 5;
+    const MIN_CUSTOM = 5;
+    const MAX_CUSTOM = 59 * 60 + 59;
 
     const presets = document.getElementById('timer-presets');
+    const btnCustom = document.getElementById('btn-timer-custom');
+    const customPanel = document.getElementById('timer-custom');
+    const inputMinutes = document.getElementById('input-timer-minutes');
+    const inputSeconds = document.getElementById('input-timer-seconds');
     const dial = document.getElementById('timer-dial');
     const ring = document.getElementById('timer-ring');
     const digits = document.getElementById('timer-digits');
@@ -17,7 +23,8 @@
 
     // phase: idle | running | paused | done
     // Sisa waktu dihitung dari jam (endsAt), jadi tetap tepat walau halaman sempat tertidur
-    const timer = { duration: 60, phase: 'idle', endsAt: 0, left: 0 };
+    // customSeconds tetap diingat saat pemain kembali ke pilihan bawaan
+    const timer = { duration: 60, isCustom: false, customSeconds: 180, phase: 'idle', endsAt: 0, left: 0 };
     let ticker = null;
     let lastSecond = null;
 
@@ -76,9 +83,17 @@
     }
 
     // --- Penyimpanan: hanya pilihan durasi ---
+    function isValidCustom(seconds) {
+        return Number.isInteger(seconds) && seconds >= MIN_CUSTOM && seconds <= MAX_CUSTOM;
+    }
+
     function save() {
         try {
-            localStorage.setItem(TIMER_KEY, JSON.stringify({ duration: timer.duration }));
+            localStorage.setItem(TIMER_KEY, JSON.stringify({
+                duration: timer.duration,
+                isCustom: timer.isCustom,
+                customSeconds: timer.customSeconds
+            }));
         } catch (error) {
             console.warn('Durasi timer tidak bisa disimpan.', error);
         }
@@ -87,7 +102,14 @@
     function load() {
         try {
             const saved = JSON.parse(localStorage.getItem(TIMER_KEY));
-            if (saved && DURATIONS.includes(saved.duration)) timer.duration = saved.duration;
+            if (!saved) return;
+            if (isValidCustom(saved.customSeconds)) timer.customSeconds = saved.customSeconds;
+            if (saved.isCustom === true) {
+                timer.isCustom = true;
+                timer.duration = timer.customSeconds;
+            } else if (DURATIONS.includes(saved.duration)) {
+                timer.duration = saved.duration;
+            }
         } catch (error) {
             console.warn('Durasi timer tidak bisa dibaca, pakai bawaan.', error);
         }
@@ -104,6 +126,11 @@
         return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
     }
 
+    // Waktu yang sangat pendek diperingatkan di sepertiga akhir, bukan sepanjang giliran
+    function warnSeconds() {
+        return Math.min(WARN_SECONDS, Math.ceil(timer.duration / 3));
+    }
+
     function renderTime() {
         const ms = msLeft();
         const seconds = Math.ceil(ms / 1000);
@@ -111,14 +138,21 @@
         // Lingkaran penuh digambar tanpa putus-putus agar tidak ada garis sambungan
         const percent = (ms / (timer.duration * 1000)) * 100;
         ring.style.strokeDasharray = percent === 100 ? 'none' : `${percent} 200`;
-        dial.classList.toggle('is-low', timer.phase !== 'idle' && seconds <= WARN_SECONDS);
+        dial.classList.toggle('is-low', timer.phase !== 'idle' && seconds <= warnSeconds());
         dial.classList.toggle('is-done', timer.phase === 'done');
     }
 
     function render() {
         const { phase } = timer;
         presets.querySelectorAll('button').forEach(btn => {
-            btn.setAttribute('aria-pressed', String(Number(btn.dataset.seconds) === timer.duration));
+            const selected = btn === btnCustom
+                ? timer.isCustom
+                : !timer.isCustom && Number(btn.dataset.seconds) === timer.duration;
+            btn.setAttribute('aria-pressed', String(selected));
+        });
+        customPanel.hidden = !timer.isCustom;
+        customPanel.querySelectorAll('.step').forEach(btn => {
+            btn.disabled = !isValidCustom(timer.customSeconds + Number(btn.dataset.shift));
         });
         btnMain.textContent = phase === 'idle' ? 'Mulai' : 'Giliran Berikutnya';
         btnPause.textContent = phase === 'paused' ? 'Lanjut' : 'Jeda';
@@ -130,6 +164,12 @@
             done: 'Waktu habis!'
         }[phase];
         renderTime();
+    }
+
+    // Terpisah dari render() agar angka yang sedang diketik tidak ditimpa
+    function renderCustomInputs() {
+        inputMinutes.value = Math.floor(timer.customSeconds / 60);
+        inputSeconds.value = timer.customSeconds % 60;
     }
 
     // --- Jalannya waktu ---
@@ -153,7 +193,7 @@
             return;
         }
         const second = Math.ceil(ms / 1000);
-        if (second !== lastSecond && second <= WARN_SECONDS) beep(660, 0, 0.08);
+        if (second !== lastSecond && second <= warnSeconds()) beep(660, 0, 0.08);
         lastSecond = second;
         renderTime();
     }
@@ -167,6 +207,8 @@
     }
 
     function startTurn() {
+        renderCustomInputs();
+        if (customPanel.contains(document.activeElement)) document.activeElement.blur(); // tutup keyboard ponsel
         run(timer.duration * 1000);
     }
 
@@ -179,13 +221,42 @@
         }
     }
 
-    presets.addEventListener('click', (e) => {
-        const btn = e.target.closest('button');
-        if (!btn || Number(btn.dataset.seconds) === timer.duration) return;
-        timer.duration = Number(btn.dataset.seconds);
+    // --- Pilihan waktu: mengganti waktu membatalkan hitungan yang berjalan ---
+    function setDuration(seconds, isCustom) {
+        if (seconds === timer.duration && isCustom === timer.isCustom) return;
+        timer.duration = seconds;
+        timer.isCustom = isCustom;
+        if (isCustom) timer.customSeconds = seconds;
         status.textContent = '';
         save();
         setPhase('idle');
+    }
+
+    function readCustomInputs() {
+        const minutes = parseInt(inputMinutes.value, 10) || 0;
+        const seconds = parseInt(inputSeconds.value, 10) || 0;
+        return Math.min(MAX_CUSTOM, Math.max(MIN_CUSTOM, minutes * 60 + seconds));
+    }
+
+    presets.addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        if (btn === btnCustom) setDuration(timer.customSeconds, true);
+        else setDuration(Number(btn.dataset.seconds), false);
+    });
+    customPanel.addEventListener('click', (e) => {
+        const btn = e.target.closest('.step');
+        if (!btn) return;
+        setDuration(timer.customSeconds + Number(btn.dataset.shift), true);
+        renderCustomInputs();
+    });
+    customPanel.addEventListener('input', () => setDuration(readCustomInputs(), true));
+    customPanel.addEventListener('change', renderCustomInputs); // rapikan, mis. 90 detik jadi 1:30
+    customPanel.addEventListener('focusin', (e) => {
+        if (e.target.matches('input')) e.target.select(); // angka baru langsung menggantikan yang lama
+    });
+    customPanel.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && e.target.matches('input')) e.target.blur();
     });
     btnMain.addEventListener('click', startTurn);
     btnPause.addEventListener('click', togglePause);
@@ -194,5 +265,6 @@
     document.addEventListener('visibilitychange', updateWakeLock);
 
     load();
+    renderCustomInputs();
     render();
 })();

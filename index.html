@@ -457,6 +457,26 @@
                 <button type="button" data-seconds="60">1:00</button>
                 <button type="button" data-seconds="90">1:30</button>
                 <button type="button" data-seconds="120">2:00</button>
+                <button type="button" id="btn-timer-custom" aria-controls="timer-custom">Custom</button>
+            </div>
+            <!-- Tampil saat Custom dipilih -->
+            <div class="custom-time" id="timer-custom" role="group" aria-label="Waktu custom" hidden>
+                <div class="custom-part">
+                    <span class="stat-label" aria-hidden="true">Menit</span>
+                    <div class="stepper">
+                        <button type="button" class="step" data-shift="-60" aria-label="Kurangi 1 menit">−</button>
+                        <input type="number" id="input-timer-minutes" min="0" max="59" inputmode="numeric" autocomplete="off" aria-label="Menit">
+                        <button type="button" class="step" data-shift="60" aria-label="Tambah 1 menit">+</button>
+                    </div>
+                </div>
+                <div class="custom-part">
+                    <span class="stat-label" aria-hidden="true">Detik</span>
+                    <div class="stepper">
+                        <button type="button" class="step" data-shift="-5" aria-label="Kurangi 5 detik">−</button>
+                        <input type="number" id="input-timer-seconds" min="0" max="59" inputmode="numeric" autocomplete="off" aria-label="Detik">
+                        <button type="button" class="step" data-shift="5" aria-label="Tambah 5 detik">+</button>
+                    </div>
+                </div>
             </div>
         </div>
 
