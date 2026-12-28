@@ -1,4 +1,5 @@
-const CACHE_NAME = 'unopop-cache-v8';
+const CACHE_PREFIX = 'unopop-cache-';
+const CACHE_NAME = `${CACHE_PREFIX}v9`;
 const urlsToCache = [
   './',
   './index.html',
@@ -28,7 +29,8 @@ self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(cacheNames => {
       return Promise.all(
-        cacheNames.filter(cacheName => cacheName !== CACHE_NAME)
+        // Domain github.io dipakai bersama; jangan hapus cache milik aplikasi lain
+        cacheNames.filter(cacheName => cacheName.startsWith(CACHE_PREFIX) && cacheName !== CACHE_NAME)
                   .map(cacheName => caches.delete(cacheName))
       );
     })
@@ -36,9 +38,40 @@ self.addEventListener('activate', event => {
   self.clients.claim();
 });
 
+// Safari meminta audio per potongan (header Range) dan menolak jawaban 200 utuh
+async function partialResponse(response, range) {
+  const match = /^bytes=(\d*)-(\d*)$/.exec(range);
+  if (!match || (!match[1] && !match[2])) return response;
+
+  const body = await response.arrayBuffer();
+  const size = body.byteLength;
+  const start = match[1] ? Number(match[1]) : Math.max(0, size - Number(match[2]));
+  const end = match[1] && match[2] ? Math.min(Number(match[2]), size - 1) : size - 1;
+  if (start > end) {
+    return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } });
+  }
+
+  return new Response(body.slice(start, end + 1), {
+    status: 206,
+    statusText: 'Partial Content',
+    headers: {
+      'Content-Type': response.headers.get('Content-Type') || 'audio/mpeg',
+      'Content-Range': `bytes ${start}-${end}/${size}`,
+      'Content-Length': String(end - start + 1),
+      'Accept-Ranges': 'bytes'
+    }
+  });
+}
+
 self.addEventListener('fetch', event => {
+  const { request } = event;
+  const range = request.headers.get('range');
   event.respondWith(
-    caches.match(event.request)
-      .then(response => response || fetch(event.request))
+    // Abaikan ?query saat membuka halaman, agar tautan berparameter tetap jalan offline
+    caches.match(request, { ignoreSearch: request.mode === 'navigate' })
+      .then(response => {
+        if (!response) return fetch(request);
+        return range ? partialResponse(response, range) : response;
+      })
   );
 });
