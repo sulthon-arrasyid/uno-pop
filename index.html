@@ -7,16 +7,16 @@
     <!-- PWA Meta Tags -->
     <meta name="theme-color" content="#F4ECD8">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="UNO Pop">
+    <meta name="apple-mobile-web-app-title" content="Teman Main">
     
-    <title>UNO Pop Deck</title>
+    <title>Teman Main</title>
     
     <!-- Link ke file CSS -->
     <link rel="manifest" href="manifest.json">
     <link rel="preload" href="assets/fonts/fredoka-700.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
-    <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
-    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="assets/teman-main-icon.svg">
+    <link rel="apple-touch-icon" href="assets/teman-main-icon-180.png">
     
     <!-- Script di-load dengan 'defer' agar DOM selesai dirender lebih dulu -->
     <script src="js/app.js" defer></script>
@@ -33,7 +33,7 @@
     <!-- Menu Pembuka. Alat baru: tambah satu tombol data-open di sini dan satu <section data-view> di bawah -->
     <section class="view" data-view="menu">
         <header class="app-header">
-            <h1 tabindex="-1"><span class="title-mark">Mau main apa?</span></h1>
+            <h1 tabindex="-1"><span class="title-mark">Teman Main</span></h1>
             <button type="button" class="btn-icon btn-mute" data-mute aria-label="Bisukan suara">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path class="speaker" d="M3.5 9.5h4l5-4.5v14l-5-4.5h-4z"/>
@@ -42,6 +42,8 @@
                 </svg>
             </button>
         </header>
+
+        <p class="menu-intro">Mau main apa?</p>
 
         <nav class="menu-list" aria-label="Pilih alat">
             <button type="button" class="menu-item" data-open="deck">

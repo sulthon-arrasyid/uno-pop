@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'unopop-cache-';
-const CACHE_NAME = `${CACHE_PREFIX}v16`;
+const CACHE_NAME = `${CACHE_PREFIX}v17`;
 const urlsToCache = [
   './',
   './index.html',
@@ -12,8 +12,8 @@ const urlsToCache = [
   './js/timer.js',
   './js/turn.js',
   './manifest.json',
-  './assets/icon.svg',
-  './assets/apple-touch-icon.png',
+  './assets/teman-main-icon.svg',
+  './assets/teman-main-icon-180.png',
   './assets/fonts/fredoka-600.woff2',
   './assets/fonts/fredoka-700.woff2',
   './assets/fonts/nunito-400.woff2',

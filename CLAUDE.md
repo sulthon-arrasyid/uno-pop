@@ -26,7 +26,7 @@ A single-player web app (PWA) that simulates drawing from a configurable "UNO Po
 | HTML5 | Markup / app shell | `index.html` |
 | CSS3 | Styling, theming, responsive layout, animations | `css/style.css` |
 | JavaScript (ES6+) | Game logic, state, rendering, persistence, audio, SW registration | `js/app.js`, `sw.js` |
-| SVG | Vector app icon | `assets/icon.svg` |
+| SVG | Vector app icon | `assets/teman-main-icon.svg` |
 | JSON | PWA manifest | `manifest.json` |
 | YAML | CI/CD deploy config | `.github/workflows/static.yml` |
 - `localStorage` — game state persistence (key `unoPopSaveData`)
@@ -45,7 +45,7 @@ A single-player web app (PWA) that simulates drawing from a configurable "UNO Po
 ## Assets
 | Asset | Path | Notes |
 |-------|------|-------|
-| App icon | `assets/icon.svg` | 512x512 vector, red "POP!" card on dark bg |
+| App icon | `assets/teman-main-icon.svg` | 512x512 vector, card and die on yellow bg |
 | Draw SFX | `assets/audio/draw.mpeg` | Played on safe draw |
 | Pop SFX | `assets/audio/pop.mpeg` | Played on POP! card |
 | Uno SFX | `assets/audio/uno.mpeg` | Played on UNO! card |

@@ -1,6 +1,6 @@
-# 🃏 UNO Pop Deck Simulator
+# 🎲 Teman Main
 
-Simulasi kartu **UNO Pop** berbasis web — tarik kartu satu per satu dan lihat akumulasi bertambah hingga kartu POP! atau UNO! muncul. Dibangun 100% dengan HTML5, CSS3, dan Vanilla JavaScript — tanpa framework, tanpa build step, berjalan penuh secara offline.
+Teman main board game berbasis web — simulasi kartu **UNO Pop Deck**, lempar dadu, catat skor, pilih siapa duluan, dan timer giliran dalam satu aplikasi. Dibangun 100% dengan HTML5, CSS3, dan Vanilla JavaScript — tanpa framework, tanpa build step, berjalan penuh secara offline.
 
 🌐 **[Mainkan Versi Live (GitHub Pages)](https://sulthon-arrasyid.github.io/uno-pop/)**
 
@@ -67,7 +67,7 @@ Pilih alat di menu pembuka. Tombol panah di kiri atas (atau tombol kembali di po
 ## 🏗️ Teknologi
 
 - **100% Vanilla** — HTML5 semantik, CSS3 murni (custom properties, `@keyframes`, Grid, Flexbox), Vanilla JavaScript (ES6+)
-- **PWA** — Service Worker cache-first (`unopop-cache-v16`), `manifest.json` dengan `display: standalone`
+- **PWA** — Service Worker cache-first (`unopop-cache-v17`), `manifest.json` dengan `display: standalone`
 - **Tanpa Dependensi Runtime** — semua aset (font, audio, ikon) di-host lokal dan di-precache; tidak ada CDN
 - **State Management** — satu objek `state` sebagai sumber kebenaran tunggal, di-persist ke `localStorage`
 
@@ -91,8 +91,8 @@ uno-pop/
 │   ├── timer.js            # Timer Giliran
 │   └── turn.js             # Siapa Duluan dan bagi tim
 └── assets/
-    ├── icon.svg            # Ikon aplikasi vektor (512×512)
-    ├── apple-touch-icon.png # Ikon layar utama iPhone (180×180)
+    ├── teman-main-icon.svg     # Ikon aplikasi vektor (512×512)
+    ├── teman-main-icon-180.png # Ikon layar utama iPhone (180×180)
     ├── audio/
     │   ├── draw.mpeg       # SFX penarikan kartu aman
     │   ├── pop.mpeg        # SFX kartu POP!
