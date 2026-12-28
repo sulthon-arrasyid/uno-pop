@@ -60,5 +60,7 @@
     window.addEventListener('popstate', showFromAddress);
 
     renderDeckDesc();
+    // Dilepas lebih dulu: judul yang tersembunyi tidak bisa menerima fokus
+    document.documentElement.classList.remove('is-opening');
     showFromAddress();
 })();

@@ -91,7 +91,10 @@
         // Hasil ditentukan dan disimpan di awal; animasi hanya menunda tampilannya
         dice.values = randomValues();
         save();
-        if (navigator.vibrate) navigator.vibrate([30, 60, 30, 60, 50]);
+        // playAudioSafe dan sfx* berasal dari js/app.js
+        playAudioSafe(dice.count > 1 ? sfxDiceMany : sfxDiceOne);
+        // Getar dibungkus rAF agar tidak memblokir audio di Android PWA
+        if (navigator.vibrate) requestAnimationFrame(() => navigator.vibrate([30, 60, 30, 60, 50]));
 
         const finish = () => {
             stopRolling();
