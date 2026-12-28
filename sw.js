@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'unopop-cache-';
-const CACHE_NAME = `${CACHE_PREFIX}v9`;
+const CACHE_NAME = `${CACHE_PREFIX}v10`;
 const urlsToCache = [
   './',
   './index.html',
@@ -7,6 +7,7 @@ const urlsToCache = [
   './js/app.js',
   './manifest.json',
   './assets/icon.svg',
+  './assets/apple-touch-icon.png',
   './assets/fonts/fredoka-600.woff2',
   './assets/fonts/fredoka-700.woff2',
   './assets/fonts/nunito-400.woff2',

@@ -28,15 +28,15 @@ Simulasi kartu **UNO Pop** berbasis web — tarik kartu satu per satu dan lihat 
 2. Kartu **aman** (+0/+1/+2/+3) menambah **Total Akumulasi** sesuai nilainya — ronde berlanjut; jika tumpukan habis, ronde selesai
 3. Kartu **POP!** (+1/+2) mengakhiri ronde — ambil kartu sebanyak total akumulasi ditambah nilai kartu POP! (contoh: akumulasi 4 lalu POP! +2 = ambil 6 kartu)
 4. Kartu **UNO!** mengakhiri ronde dengan konfeti — buang kartu hingga sisa 1
-5. Klik **Reset Tumpukan** untuk memulai ronde baru
-6. Klik **⚙️ Atur Deck Custom** untuk menyesuaikan komposisi kartu, lalu klik **Simpan & Reset**
+5. Klik **Reset** untuk memulai ronde baru
+6. Klik **ikon gir** di kanan atas untuk menyesuaikan komposisi kartu, lalu klik **Simpan & Reset**
 
 ---
 
 ## 🏗️ Teknologi
 
 - **100% Vanilla** — HTML5 semantik, CSS3 murni (custom properties, `@keyframes`, Grid, Flexbox), Vanilla JavaScript (ES6+)
-- **PWA** — Service Worker cache-first (`unopop-cache-v9`), `manifest.json` dengan `display: standalone`
+- **PWA** — Service Worker cache-first (`unopop-cache-v10`), `manifest.json` dengan `display: standalone`
 - **Tanpa Dependensi Runtime** — semua aset (font, audio, ikon) di-host lokal dan di-precache; tidak ada CDN
 - **State Management** — satu objek `state` sebagai sumber kebenaran tunggal, di-persist ke `localStorage`
 
@@ -55,6 +55,7 @@ uno-pop/
 │   └── app.js              # Logika permainan, state, render, audio, konfeti
 └── assets/
     ├── icon.svg            # Ikon aplikasi vektor (512×512)
+    ├── apple-touch-icon.png # Ikon layar utama iPhone (180×180)
     ├── audio/
     │   ├── draw.mpeg       # SFX penarikan kartu aman
     │   ├── pop.mpeg        # SFX kartu POP!
