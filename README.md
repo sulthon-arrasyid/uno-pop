@@ -13,7 +13,7 @@ Teman main board game berbasis web — simulasi kartu **UNO Pop Deck**, lempar d
 - **Lempar Koin** — satu koin dengan sisi angka atau gambar, peluangnya sama
 - **Catat Skor** — catat poin tiap ronde untuk maksimal 12 pemain, lengkap dengan total, riwayat yang bisa diubah, dan pilihan skor tertinggi atau terendah yang menang
 - **Siapa Duluan** — pilih pemain pertama secara acak, atau bagi pemain ke 2 sampai 4 tim; memakai daftar pemain yang sama dengan Catat Skor
-- **Timer Giliran** — hitung mundur 15 detik sampai 2 menit dengan bunyi dan getaran; tetap berjalan saat membuka alat lain
+- **Timer Giliran** — hitung mundur 15 detik sampai 2 menit, atau waktu custom 5 detik sampai 59:59, dengan bunyi dan getaran; tetap berjalan saat membuka alat lain
 - **Animasi Flip 3D** — setiap penarikan kartu menampilkan animasi balik kartu tiga dimensi yang mulus
 - **Efek Besar (Big Moments)** — konfeti kanvas saat menarik UNO!, guncangan layar saat menarik POP!
 - **Efek Suara (SFX)** — suara khusus untuk setiap jenis kartu: tarik biasa, POP!, dan UNO!; juga untuk lemparan satu dadu, beberapa dadu, dan koin
@@ -64,15 +64,15 @@ Pilih alat di menu pembuka. Tombol panah di kiri atas (atau tombol kembali di po
 
 ### Timer Giliran
 
-1. Pilih waktu per giliran, lalu klik **Mulai** atau ketuk lingkarannya
-2. Klik **Giliran Berikutnya** untuk mengulang hitungan bagi pemain berikutnya, atau **Jeda** untuk menahannya. Bunyi pendek terdengar di 5 detik terakhir
+1. Pilih waktu per giliran, atau **Custom** untuk mengatur menit dan detik sendiri, lalu klik **Mulai** atau ketuk lingkarannya
+2. Klik **Giliran Berikutnya** untuk mengulang hitungan bagi pemain berikutnya, atau **Jeda** untuk menahannya. Bunyi pendek terdengar di 5 detik terakhir (lebih singkat untuk waktu di bawah 15 detik)
 
 ---
 
 ## 🏗️ Teknologi
 
 - **100% Vanilla** — HTML5 semantik, CSS3 murni (custom properties, `@keyframes`, Grid, Flexbox), Vanilla JavaScript (ES6+)
-- **PWA** — Service Worker cache-first (`unopop-cache-v19`), `manifest.json` dengan `display: standalone`
+- **PWA** — Service Worker cache-first (`unopop-cache-v20`), `manifest.json` dengan `display: standalone`
 - **Tanpa Dependensi Runtime** — semua aset (font, audio, ikon) di-host lokal dan di-precache; tidak ada CDN
 - **State Management** — satu objek `state` sebagai sumber kebenaran tunggal, di-persist ke `localStorage`
 
