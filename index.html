@@ -24,6 +24,7 @@
     <script src="js/players.js" defer></script>
     <script src="js/score.js" defer></script>
     <script src="js/turn.js" defer></script>
+    <script src="js/timer.js" defer></script>
     <script src="js/nav.js" defer></script>
 </head>
 <body>
@@ -84,6 +85,18 @@
                 <span class="menu-text">
                     <span class="menu-name">Siapa Duluan</span>
                     <span class="menu-desc">Undi pemain atau bagi tim</span>
+                </span>
+                <svg class="menu-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7l-7 7"/></svg>
+            </button>
+            <button type="button" class="menu-item" data-open="timer">
+                <svg class="menu-icon" viewBox="0 0 64 64" aria-hidden="true">
+                    <rect class="fill-danger" x="26" y="4" width="12" height="9" rx="2"/>
+                    <circle class="fill-brand" cx="32" cy="35" r="22"/>
+                    <path class="icon-hand" d="M32 35V22M32 35l8 5"/>
+                </svg>
+                <span class="menu-text">
+                    <span class="menu-name">Timer Giliran</span>
+                    <span class="menu-desc">Hitung mundur tiap giliran</span>
                 </span>
                 <svg class="menu-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7l-7 7"/></svg>
             </button>
@@ -223,7 +236,7 @@
             <h1 tabindex="-1"><span class="title-mark">Lempar Dadu</span></h1>
         </header>
 
-        <div class="dice-setup">
+        <div class="tool-setup">
             <span class="stat-label" id="dice-count-label">Jumlah dadu</span>
             <div class="segmented" id="dice-counts" role="group" aria-labelledby="dice-count-label">
                 <button type="button" data-count="1" aria-label="1 dadu">1</button>
@@ -330,7 +343,7 @@
                 <button type="button" data-mode="first">Main duluan</button>
                 <button type="button" data-mode="teams">Bagi tim</button>
             </div>
-            <div class="team-setup" id="team-setup" hidden>
+            <div class="tool-setup" id="team-setup" hidden>
                 <span class="stat-label" id="team-count-label">Jumlah tim</span>
                 <div class="segmented" id="team-counts" role="group" aria-labelledby="team-count-label">
                     <button type="button" data-teams="2" aria-label="2 tim">2</button>
@@ -345,6 +358,49 @@
                 <button type="button" id="btn-pick" class="btn-primary"></button>
             </div>
         </section>
+    </section>
+
+    <!-- Timer Giliran -->
+    <section class="view" data-view="timer" hidden>
+        <header class="app-header">
+            <button type="button" class="btn-icon btn-back" aria-label="Kembali ke menu">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 12H5M11 5.5L4.5 12L11 18.5"/>
+                </svg>
+            </button>
+            <h1 tabindex="-1"><span class="title-mark">Timer Giliran</span></h1>
+        </header>
+
+        <div class="tool-setup">
+            <span class="stat-label" id="timer-preset-label">Waktu per giliran</span>
+            <div class="segmented" id="timer-presets" role="group" aria-labelledby="timer-preset-label">
+                <button type="button" data-seconds="15">0:15</button>
+                <button type="button" data-seconds="30">0:30</button>
+                <button type="button" data-seconds="60">1:00</button>
+                <button type="button" data-seconds="90">1:30</button>
+                <button type="button" data-seconds="120">2:00</button>
+            </div>
+        </div>
+
+        <!-- Tampilan diatur oleh js/timer.js; hanya "Waktu habis" yang dibacakan -->
+        <div class="timer-dial" id="timer-dial" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+                <circle class="timer-edge" cx="60" cy="60" r="57"/>
+                <circle class="timer-track" cx="60" cy="60" r="49"/>
+                <circle class="timer-ring" id="timer-ring" cx="60" cy="60" r="49" pathLength="100"/>
+                <circle class="timer-edge timer-inner" cx="60" cy="60" r="41"/>
+            </svg>
+            <div class="timer-face">
+                <span id="timer-digits"></span>
+                <span id="timer-hint"></span>
+            </div>
+        </div>
+        <span class="sr-only" id="timer-status" role="status" aria-live="assertive"></span>
+
+        <div class="actions">
+            <button type="button" id="btn-timer-main" class="btn-primary"></button>
+            <button type="button" id="btn-timer-pause" class="btn-secondary"></button>
+        </div>
     </section>
 </div>
 

@@ -8,10 +8,11 @@ Simulasi kartu **UNO Pop** berbasis web — tarik kartu satu per satu dan lihat 
 
 ## ✨ Fitur Utama
 
-- **Menu Pembuka** — pilih **UNO Pop Deck**, **Lempar Dadu**, **Catat Skor**, atau **Siapa Duluan** saat aplikasi dibuka; ronde UNO Pop yang sedang berjalan tetap tersimpan saat berpindah alat
+- **Menu Pembuka** — pilih **UNO Pop Deck**, **Lempar Dadu**, **Catat Skor**, **Siapa Duluan**, atau **Timer Giliran** saat aplikasi dibuka; ronde UNO Pop yang sedang berjalan tetap tersimpan saat berpindah alat
 - **Lempar Dadu** — 1 sampai 6 dadu bersisi enam, menampilkan tiap dadu dan totalnya
 - **Catat Skor** — catat poin tiap ronde untuk maksimal 12 pemain, lengkap dengan total, riwayat yang bisa diubah, dan pilihan skor tertinggi atau terendah yang menang
 - **Siapa Duluan** — pilih pemain pertama secara acak, atau bagi pemain ke 2 sampai 4 tim; memakai daftar pemain yang sama dengan Catat Skor
+- **Timer Giliran** — hitung mundur 15 detik sampai 2 menit dengan bunyi dan getaran; tetap berjalan saat membuka alat lain
 - **Animasi Flip 3D** — setiap penarikan kartu menampilkan animasi balik kartu tiga dimensi yang mulus
 - **Efek Besar (Big Moments)** — konfeti kanvas saat menarik UNO!, guncangan layar saat menarik POP!
 - **Efek Suara (SFX)** — suara khusus untuk setiap jenis kartu: tarik biasa, POP!, dan UNO!
@@ -55,12 +56,17 @@ Pilih alat di menu pembuka. Tombol panah di kiri atas (atau tombol kembali di po
 1. Masukkan nama pemain, atau pakai daftar yang sudah ada dari Catat Skor
 2. Pilih **Main duluan** lalu klik **Pilih Pemain**, atau pilih **Bagi tim**, tentukan jumlah tim, lalu klik **Bagi Tim**
 
+### Timer Giliran
+
+1. Pilih waktu per giliran, lalu klik **Mulai** atau ketuk lingkarannya
+2. Klik **Giliran Berikutnya** untuk mengulang hitungan bagi pemain berikutnya, atau **Jeda** untuk menahannya. Bunyi pendek terdengar di 5 detik terakhir
+
 ---
 
 ## 🏗️ Teknologi
 
 - **100% Vanilla** — HTML5 semantik, CSS3 murni (custom properties, `@keyframes`, Grid, Flexbox), Vanilla JavaScript (ES6+)
-- **PWA** — Service Worker cache-first (`unopop-cache-v14`), `manifest.json` dengan `display: standalone`
+- **PWA** — Service Worker cache-first (`unopop-cache-v15`), `manifest.json` dengan `display: standalone`
 - **Tanpa Dependensi Runtime** — semua aset (font, audio, ikon) di-host lokal dan di-precache; tidak ada CDN
 - **State Management** — satu objek `state` sebagai sumber kebenaran tunggal, di-persist ke `localStorage`
 
@@ -81,6 +87,7 @@ uno-pop/
 │   ├── nav.js              # Menu pembuka dan perpindahan layar
 │   ├── players.js          # Daftar pemain bersama
 │   ├── score.js            # Catat Skor
+│   ├── timer.js            # Timer Giliran
 │   └── turn.js             # Siapa Duluan dan bagi tim
 └── assets/
     ├── icon.svg            # Ikon aplikasi vektor (512×512)
